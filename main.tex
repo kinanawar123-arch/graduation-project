@@ -1,0 +1,4951 @@
+
+
+% !TeX program = xelatex
+
+%========================================================
+% PTUK GRADUATION PROJECT REPORT
+% Project: ARDI - أرضي
+%========================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+%========================================================
+% PACKAGES
+%========================================================
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+
+\usepackage[
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=3cm,
+    right=2.5cm,
+    headheight=23pt,
+    headsep=0.6cm,
+    footskip=1.2cm
+]{geometry}
+
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{listings}
+\usepackage{ragged2e}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\singlespacing\renewcommand{\arraystretch}{1.15}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}}
+\AtBeginEnvironment{table}{\singlespacing}
+
+%========================================================
+% LANGUAGE SETTINGS
+%========================================================
+
+\setdefaultlanguage{english}
+\setotherlanguage{arabic}
+
+% English font
+\setmainfont[
+    Path=fonts/,
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic
+]{texgyretermes}
+
+% Arabic body text
+\newfontfamily\arabicfont[
+    Path=fonts/,
+    Extension=.ttf,
+    UprightFont=*-Regular,
+    BoldFont=*-Bold,
+    Script=Arabic,
+    Scale=1.08
+]{NotoNaskhArabic}
+
+% Arabic title only
+\newfontfamily\ardititlefont[
+    Path=fonts/,
+    Extension=.ttf,
+    UprightFont=*-Regular,
+    BoldFont=*-Bold,
+    Script=Arabic,
+    Scale=1.05
+]{NotoKufiArabic}
+
+%========================================================
+% ARDI GREEN THEME
+%========================================================
+
+\definecolor{ArdiGreen}{RGB}{0,102,51}
+\definecolor{ArdiDarkGreen}{RGB}{0,82,41}
+\definecolor{ArdiLightGreen}{RGB}{226,239,218}
+\definecolor{ArdiVeryLightGreen}{RGB}{242,249,245}
+
+\definecolor{HeaderGray}{HTML}{666666}
+\definecolor{FooterGray}{HTML}{888888}
+\definecolor{LightGray}{HTML}{CCCCCC}
+
+%========================================================
+% GLOBAL DOCUMENT SETTINGS
+%========================================================
+
+\onehalfspacing
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\setlist[itemize]{
+    leftmargin=1.5em,
+    itemsep=3pt,
+    topsep=5pt
+}
+
+\setlist[enumerate]{
+    leftmargin=1.8em,
+    itemsep=3pt,
+    topsep=5pt
+}
+
+\justifying
+
+%========================================================
+% HYPERLINK SETTINGS
+%========================================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=ArdiGreen,
+    citecolor=ArdiGreen,
+    urlcolor=ArdiGreen,
+    pdfauthor={
+        Kinan Awartani,
+        Taima Abu Bshara,
+        Lujain Manasrah,
+        Zaid Rajab,
+        Amer Riad
+    },
+   pdftitle={
+    ARDI: AI-Powered Land Transaction Monitoring
+    and Anomaly Detection System
+}
+}
+
+%========================================================
+% HEADER AND FOOTER
+%========================================================
+
+\pagestyle{fancy}
+
+\fancyhf{}
+
+\fancyhead[L]{
+    \fontsize{9}{11}\selectfont
+    \color{HeaderGray}
+    \textbf{PTUK --- AI Graduation Project}
+}
+
+\fancyhead[R]{
+    \fontsize{9}{11}\selectfont
+    \color{ArdiGreen}
+    \textit{ARDI}
+}
+
+\fancyfoot[L]{
+    \fontsize{9}{11}\selectfont
+    \color{FooterGray}
+    Palestine Technical University -- Kadoorie
+    \;|\;
+    Faculty of IT \& AI
+}
+
+\fancyfoot[R]{
+    \fontsize{9}{11}\selectfont
+    \color{FooterGray}
+    \thepage
+}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\renewcommand{\headrule}{
+    \hbox to\headwidth{
+        \color{LightGray}
+        \leaders\hrule height \headrulewidth\hfill
+    }
+}
+
+\renewcommand{\footrule}{
+    \hbox to\headwidth{
+        \color{LightGray}
+        \leaders\hrule height \footrulewidth\hfill
+    }
+}
+
+%========================================================
+% PLAIN PAGE STYLE
+%========================================================
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+
+    \fancyhead[L]{
+        \fontsize{9}{11}\selectfont
+        \color{HeaderGray}
+        \textbf{PTUK --- AI Graduation Project}
+    }
+
+    \fancyhead[R]{
+        \fontsize{9}{11}\selectfont
+        \color{ArdiGreen}
+        \textit{ARDI}
+    }
+
+    \fancyfoot[L]{
+        \fontsize{9}{11}\selectfont
+        \color{FooterGray}
+        Palestine Technical University -- Kadoorie
+        \;|\;
+        Faculty of IT \& AI
+    }
+
+    \fancyfoot[R]{
+        \fontsize{9}{11}\selectfont
+        \color{FooterGray}
+        \thepage
+    }
+
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+%========================================================
+% CHAPTER STYLE
+%========================================================
+
+\titleformat{\chapter}[block]
+    {\normalfont\fontsize{22}{26}\selectfont\bfseries\color{ArdiGreen}}
+    {Chapter \thechapter:}
+    {0.5em}
+    {}
+
+\titlespacing*{\chapter}
+    {0pt}
+    {-10pt}
+    {22pt}
+
+%========================================================
+% SECTION STYLE
+%========================================================
+
+\titleformat{\section}
+    {\normalfont\fontsize{16}{19}\selectfont\bfseries\color{ArdiGreen}}
+    {\thesection}
+    {0.8em}
+    {}
+
+\titlespacing*{\section}
+    {0pt}
+    {18pt}
+    {8pt}
+
+%========================================================
+% SUBSECTION STYLE
+%========================================================
+
+\titleformat{\subsection}
+    {\normalfont\fontsize{13}{16}\selectfont\bfseries\color{ArdiGreen}}
+    {\thesubsection}
+    {0.8em}
+    {}
+
+\titlespacing*{\subsection}
+    {0pt}
+    {14pt}
+    {6pt}
+
+%========================================================
+% SUBSUBSECTION STYLE
+%========================================================
+
+\titleformat{\subsubsection}
+    {\normalfont\fontsize{12}{15}\selectfont\bfseries\color{ArdiDarkGreen}}
+    {\thesubsubsection}
+    {0.8em}
+    {}
+
+%========================================================
+% TABLE SETTINGS
+%========================================================
+
+\renewcommand{\arraystretch}{1.35}
+
+\newcolumntype{Y}{
+    >{\centering\arraybackslash}X
+}
+
+\newcolumntype{L}[1]{
+    >{\raggedright\arraybackslash}p{#1}
+}
+
+\newcolumntype{C}[1]{
+    >{\centering\arraybackslash}p{#1}
+}
+
+%========================================================
+% FIGURE AND TABLE CAPTIONS
+%========================================================
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering
+}
+
+\captionsetup[table]{
+    position=bottom
+}
+
+%========================================================
+% TABLE OF CONTENTS SETTINGS
+%========================================================
+
+\renewcommand{\contentsname}{Table of Contents}
+
+\setlength{\cftbeforechapskip}{6pt}
+
+\renewcommand{\cftchapfont}{
+    \bfseries
+}
+
+\renewcommand{\cftchappagefont}{
+    \bfseries
+}
+
+%========================================================
+% CODE LISTING SETTINGS
+%========================================================
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    tabsize=4,
+    showstringspaces=false
+}
+
+%========================================================
+% PROJECT INFORMATION
+%========================================================
+
+\newcommand{\ProjectName}{ARDI}
+\newcommand{\ProjectArabicName}{أرضي}
+
+\newcommand{\ProjectFullTitle}{
+AI-Powered Land Transaction Monitoring and Anomaly Detection System
+}
+
+\newcommand{\UniversityName}{
+Palestine Technical University -- Kadoorie
+}
+
+\newcommand{\FacultyName}{
+Faculty of Information Technology and Artificial Intelligence
+}
+
+\newcommand{\DepartmentName}{
+Department of Artificial Intelligence
+}
+
+\newcommand{\BranchName}{
+Tulkarm Branch
+}
+
+\newcommand{\SupervisorName}{
+Dr. Areej Jaber
+}
+
+%========================================================
+% BEGIN DOCUMENT
+%========================================================
+\providecommand{\UseMathForPositioningText}{}
+\begin{document}
+
+%========================================================
+% TITLE PAGE
+%========================================================
+
+\begin{titlepage}
+\singlespacing
+
+\thispagestyle{empty}
+
+\begin{center}
+
+\vspace*{0.15cm}
+
+%--------------------------------------------------------
+% UNIVERSITY INFORMATION
+%--------------------------------------------------------
+
+{\fontsize{16}{20}\selectfont
+\textbf{\UniversityName}
+}
+
+\vspace{0.15cm}
+
+{\fontsize{14}{18}\selectfont
+\textbf{\FacultyName}
+}
+
+\vspace{0.15cm}
+
+{\fontsize{13}{17}\selectfont
+\textbf{
+\DepartmentName
+\;|\;
+\BranchName
+}
+}
+
+\vspace{0.35cm}
+
+%--------------------------------------------------------
+% UNIVERSITY LOGO
+%--------------------------------------------------------
+
+\includegraphics[
+    width=0.22\textwidth
+]{ptuk_logo.png}
+
+\vspace{0.35cm}
+
+%--------------------------------------------------------
+% PROJECT TITLE
+%--------------------------------------------------------
+
+{\fontsize{30}{36}\selectfont
+\bfseries
+\textcolor{ArdiGreen}{
+ARDI
+}
+}
+
+\vspace{0.20cm}
+
+{\fontsize{14}{18}\selectfont
+\bfseries
+\textcolor{ArdiDarkGreen}{
+ARDI: AI-Powered Land Transaction Monitoring\\
+and Anomaly Detection System
+}
+}
+
+\vspace{0.30cm}
+
+{\ardititlefont
+\fontsize{26}{32}\selectfont
+\bfseries
+\textcolor{ArdiGreen}{
+\textarabic{أرضي}
+}
+}
+
+\vspace{0.35cm}
+
+%--------------------------------------------------------
+% DEGREE STATEMENT
+%--------------------------------------------------------
+
+{\fontsize{12.5}{17}\selectfont
+A Graduation Project Submitted in Partial Fulfillment of the
+}
+
+\vspace{0.10cm}
+
+{\fontsize{12.5}{17}\selectfont
+Requirements for the Bachelor's Degree in Artificial Intelligence
+}
+
+\vspace{0.35cm}
+
+%--------------------------------------------------------
+% PREPARED BY TABLE
+%--------------------------------------------------------
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabular}{
+|>{\centering\arraybackslash}p{7cm}|
+>{\centering\arraybackslash}p{4cm}|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{
+\textbf{Prepared By}
+}
+&
+\textcolor{white}{
+\textbf{Student ID}
+}
+\\
+
+\hline
+
+\rowcolor{ArdiLightGreen}
+Kinan Awartani
+&
+202311151
+\\
+
+\hline
+
+Taima Abu Bshara
+&
+202310481
+\\
+
+\hline
+
+\rowcolor{ArdiLightGreen}
+Lujain Manasrah
+&
+202310631
+\\
+
+\hline
+
+Zaid Rajab
+&
+202310471
+\\
+
+\hline
+
+\rowcolor{ArdiLightGreen}
+Amer Riad
+&
+202220062
+\\
+
+\hline
+
+\end{tabular}
+
+\vspace{0.35cm}
+
+%--------------------------------------------------------
+% SUPERVISOR
+%--------------------------------------------------------
+
+{\fontsize{13}{17}\selectfont
+\textbf{Supervised By}
+}
+
+\vspace{0.25cm}
+
+{\fontsize{13}{17}\selectfont
+\textbf{\SupervisorName}
+}
+
+\vspace{0.10cm}
+
+{\fontsize{12}{16}\selectfont
+Department of Artificial Intelligence
+}
+
+\vfill
+
+%--------------------------------------------------------
+% ACADEMIC YEAR
+%--------------------------------------------------------
+
+{\fontsize{12}{16}\selectfont
+\textbf{
+Academic Year 2026 / 2027 --- First Semester
+}
+}
+
+\end{center}
+
+\end{titlepage}
+
+%========================================================
+% FRONT MATTER
+%========================================================
+
+\pagenumbering{roman}
+
+%========================================================
+% DECLARATION OF ORIGINALITY
+%========================================================
+
+\chapter*{Declaration of Originality}
+
+\addcontentsline{toc}{chapter}{Declaration of Originality}
+
+We hereby declare that this graduation project, titled
+``\ProjectName{}: \ProjectFullTitle,''
+is our own original work carried out under the supervision of
+\SupervisorName{} at Palestine Technical University -- Kadoorie.
+
+We further declare that:
+
+\begin{enumerate}
+
+    \item This work has not been submitted for any other degree
+    at this or any other institution.
+
+    \item All sources and references used have been properly
+    cited and acknowledged.
+
+    \item Any assistance received from others has been duly
+    acknowledged.
+
+    \item The use of generative AI tools, if any, has been
+    disclosed and cited according to the department's
+    academic integrity policy.
+
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{center}
+
+\renewcommand{\arraystretch}{1.7}
+
+\begin{tabular}{
+|L{6cm}|
+C{3cm}|
+C{3cm}|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Student Name}}
+&
+\textcolor{white}{\textbf{Signature}}
+&
+\textcolor{white}{\textbf{Date}}
+\\
+
+\hline
+
+\rowcolor{ArdiVeryLightGreen}
+Kinan Awartani
+&
+KINAN
+&
+7 October 2026
+\\
+
+\hline
+
+Taima Abu Bshara
+&
+TAIMA
+&
+7 October 2026
+\\
+
+\hline
+
+\rowcolor{ArdiVeryLightGreen}
+Lujain Manasrah
+&
+LUJAIN
+&
+7 October 2026
+\\
+
+\hline
+
+Zaid Rajab
+&
+ZAID
+&
+7 October 2026
+\\
+
+\hline
+
+\rowcolor{ArdiVeryLightGreen}
+Amer Riad
+&
+AMER
+&
+7 October 2026
+\\
+
+\hline
+
+\end{tabular}
+
+\end{center}
+
+\clearpage
+
+%========================================================
+% ABSTRACT
+%========================================================
+
+\chapter*{Abstract}
+
+\addcontentsline{toc}{chapter}{Abstract}
+
+\textbf{Title:}
+\ProjectName{}: \ProjectFullTitle
+
+\vspace{0.3cm}
+
+\textbf{Keywords:}
+Artificial Intelligence,
+Land Transactions,
+Anomaly Detection,
+Unsupervised Learning,
+Synthetic Data,
+Data Analytics
+
+\vspace{0.5cm}
+
+ARDI is a proposed AI-powered decision-support system for
+monitoring land transactions and detecting unusual patterns
+that may warrant further human review. The project addresses
+the difficulty of examining interconnected financial,
+temporal, geographical, ownership-related, behavioural,
+and administrative records in isolation.
+Its initial scope covers land parcels in Areas A and B,
+with Tulkarm Governorate as the pilot region. Field
+consultations inform the proposed data structure and
+registration workflow. However, no representative real
+transaction-level dataset or verified fraud labels are
+available for model development.
+A relational synthetic dataset targeting 5,000 land
+parcels, 2,000 parties, and 10,000--15,000 transactions
+is therefore proposed, with internally consistent
+ownership histories and controlled anomaly scenarios.
+Isolation Forest, novelty-mode Local Outlier Factor,
+and a rule-based baseline will be compared using
+chronological training, validation, and test partitions.
+Evaluation will include average precision, precision,
+recall, and F1-score, together with scenario-specific
+performance analysis and alert review workload.
+The platform includes integrated monitoring,
+geographical visualisation, human review and
+investigation support, and reporting interfaces.
+At this design stage, quantitative results are not
+yet available; subsequent experiments will evaluate
+anomaly detection performance within the simulated
+environment only.
+An anomaly score is an indicator of review priority
+and does not represent a probability of fraud,
+proof of fraudulent activity, or a legal determination.
+Operational adoption and generalisation require
+independent validation using authorised real
+transaction records and qualified human review.
+
+\clearpage
+
+%========================================================
+% ARABIC ABSTRACT
+%========================================================
+
+\chapter*{\hfill\textarabic{الملخص}}
+
+\addcontentsline{toc}{chapter}{Arabic Abstract}
+
+\begin{Arabic}
+
+\textbf{عنوان المشروع:}
+
+\textbf{أرضي: نظام لمراقبة معاملات الأراضي واكتشاف الشذوذ باستخدام الذكاء الاصطناعي}
+
+\vspace{0.3cm}
+
+\textbf{الكلمات المفتاحية:}
+
+الذكاء الاصطناعي،
+معاملات الأراضي،
+اكتشاف الشذوذ،
+التعلم غير الخاضع للإشراف،
+البيانات الاصطناعية،
+تحليل البيانات
+
+\vspace{0.5cm}
+
+يقدم مشروع أرضي تصميماً لنظام قائم على الذكاء الاصطناعي لدعم القرار في مراقبة معاملات الأراضي واكتشاف الأنماط غير المعتادة التي قد تستدعي المراجعة. ويعالج النظام صعوبة تحليل السجلات المالية والزمنية والجغرافية والسلوكية وسجلات الملكية والإجراءات الإدارية بصورة مترابطة. يقتصر النطاق الأولي للمشروع على قطع الأراضي في المنطقتين أ وب، مع اختيار محافظة طولكرم منطقة تجريبية. وتستند بنية البيانات ومراحل المعاملات إلى المعلومات الميدانية التي جمعها فريق المشروع، في ظل عدم توفر مجموعة بيانات حقيقية ممثلة لمعاملات الأراضي أو حالات احتيال موثقة ومصنفة. لذلك يقترح المشروع توليد بيانات اصطناعية مترابطة تستهدف خمسة آلاف قطعة أرض وألفي طرف وما بين عشرة آلاف وخمسة عشر ألف معاملة، مع المحافظة على اتساق تاريخ الملكيات وإدخال سيناريوهات شذوذ مضبوطة. وستتم مقارنة خوارزمية غابة العزل وخوارزمية عامل الشذوذ المحلي المخصصة لتقييم المشاهدات الجديدة مع أسلوب مرجعي قائم على القواعد، باستخدام تقسيم زمني للبيانات إلى مجموعات التدريب والتحقق والاختبار. ويشمل التقييم متوسط الدقة والدقة الإيجابية والاستدعاء ومقياس التوازن بين الدقة والاستدعاء، إضافة إلى تقييم الأداء حسب السيناريوهات وعبء مراجعة التنبيهات. ويتضمن النظام واجهات للمراقبة والتحليل الجغرافي ودعم المراجعة والتحقيق وإعداد التقارير. ولا تتوفر في مرحلة التصميم الحالية نتائج كمية فعلية، إذ ستعكس التجارب اللاحقة أداء اكتشاف الشذوذ ضمن بيئة المحاكاة فقط. وتمثل درجة الشذوذ مؤشراً لترتيب أولويات المراجعة البشرية، ولا تمثل احتمالاً لوقوع الاحتيال أو إثباتاً له أو حكماً قانونياً. ويتطلب تعميم النتائج واستخدام النظام عملياً التحقق المستقل باستخدام بيانات حقيقية مصرح بها ومراجعة بشرية من الجهات المختصة.
+
+\end{Arabic}
+
+\clearpage
+
+%========================================================
+% DEDICATION
+%========================================================
+
+\chapter*{Dedication}
+\addcontentsline{toc}{chapter}{Dedication}
+\begin{center}\itshape
+To our families, whose endless support and patience made this work possible.
+
+To our supervisor and professors at Palestine Technical University -- Kadoorie who guided us throughout this journey.
+
+And to Palestine.
+\end{center}
+
+\section*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+We sincerely thank \SupervisorName{} for her guidance, continuous support and constructive feedback; the Faculty of Information Technology and Artificial Intelligence at Palestine Technical University -- Kadoorie for the academic environment and resources; and our instructors, colleagues, friends and families for their encouragement and assistance.
+
+\clearpage
+
+% TABLE OF CONTENTS
+\setcounter{tocdepth}{2}
+{\singlespacing
+\setlength{\cftbeforechapskip}{4pt}
+\tableofcontents
+}
+
+\clearpage
+
+%========================================================
+% LIST OF FIGURES
+%========================================================
+
+\makeatletter
+{\singlespacing\chapter*{\listfigurename}\phantomsection\addcontentsline{toc}{chapter}{List of Figures}\small\singlespacing\setlength{\parskip}{0pt}\setlength{\cftbeforefigskip}{0pt}\@starttoc{lof}}
+\makeatother
+
+\clearpage
+
+%========================================================
+% LIST OF TABLES
+%========================================================
+
+\makeatletter
+{\singlespacing\chapter*{\listtablename}\phantomsection\addcontentsline{toc}{chapter}{List of Tables}\small\singlespacing\setlength{\parskip}{0pt}\setlength{\cftbeforetabskip}{0pt}\@starttoc{lot}}
+\makeatother
+
+\clearpage
+
+%========================================================
+% MAIN MATTER
+%========================================================
+
+\pagenumbering{arabic}
+
+\setcounter{page}{1}
+
+%========================================================
+% CHAPTER 1
+%========================================================
+
+\chapter{Introduction}
+
+\section{Background and Motivation}
+
+Land transactions link high-value assets, ownership rights, participant activity, valuation, location and administrative history. In Palestine, protection of land ownership and review of potentially irregular transfers, including concerns about land leakage discussed in local literature \cite{nazzal2016}, motivate the proposed monitoring system. Isolated manual inspection may miss unusual combinations of otherwise valid records. Historical comparison can highlight atypical patterns such as repeated transfers, unusual participant activity, geographically concentrated transactions or unexpected financial and workflow characteristics.
+
+Anomaly detection \cite{chandola2009} can prioritise observations deviating from expected patterns, but it does not establish illegal activity. ARDI integrates relational land records, multidimensional analysis, maps, dashboards, reports and human review to assist authorised personnel in identifying transactions warranting examination.
+
+\begin{figure}[H]
+\centering
+\fbox{\begin{minipage}{0.88\textwidth}\centering\singlespacing
+\textbf{Land transaction records and historical context}\\[2pt]
+Financial, temporal, geographical, ownership, behavioural and workflow information\\[2pt]
+$\downarrow$\\[2pt]
+\textbf{Challenge: isolated manual review of interconnected records}\\[2pt]
+$\downarrow$\\[2pt]
+\textbf{ARDI: integrated anomaly analysis and prioritisation}\\[2pt]
+$\downarrow$\\[2pt]
+\textbf{Authorised human review (not a fraud verdict)}
+\end{minipage}}
+\caption{Illustrative overview of the problem domain and proposed decision support.}
+\label{fig:problem_domain}
+\end{figure}
+
+\section{Problem Statement}
+
+Land registry staff must compare current transactions with historical ownership, valuations, participant activity, locations and workflow events. Isolated manual review may miss multivariate deviations. ARDI investigates whether a field-informed relational simulation and anomaly-ranking pipeline can prioritise such observations for qualified human review. No representative real transaction dataset or confirmed fraud labels are available; experiments measure recovery of injected anomalies, not proven fraud.
+
+\section{Project Objectives}
+%--------------------------------------------------------
+
+The main objectives of the ARDI project are:
+\begin{enumerate}
+\item Design and generate a reproducible relational synthetic land-transaction dataset informed by the field research and validated for ownership, temporal and administrative consistency.
+\item Engineer point-in-time financial, temporal, geographical, ownership, behavioural and workflow features without using future information or synthetic labels as inputs.
+\item Compare Isolation Forest, novelty-mode LOF and a rule-based baseline using average precision, precision, recall, F1-score and scenario-specific evaluation on held-out simulated observations.
+\item Develop the integrated monitoring platform, preserving its land, party, transaction, visualisation, alert, investigation-support, administrative and reporting functions.
+\item Present interpretable anomaly indicators and assess review workload without automatically determining fraud or asserting operational validity on real records.
+\end{enumerate}
+
+\section{Research Questions}
+%--------------------------------------------------------
+
+This project aims to answer the following research questions:
+\begin{enumerate}
+\item How do Isolation Forest, novelty-mode LOF and a rule-based baseline compare in average precision, precision, recall and F1-score on the same chronological test partition?
+\item How does removing each feature family affect average precision and scenario-specific recall under otherwise identical experimental conditions?
+\item How stable are the models across synthetic anomaly proportions and independently generated scenario seeds?
+\item What precision at a fixed review budget and alert workload can the proposed ranking achieve, and can the interface trace each alert to its supporting record and indicator?
+\end{enumerate}
+
+\section{Significance of the Study}
+
+Academically, ARDI proposes a reproducible comparison of anomaly detection approaches on field-informed relational land records. Practically, its proposed decision-support workflow aims to improve access to historical context, traceability and prioritisation for authorised reviewers, supporting ownership protection. Operational effectiveness and workload savings require independent validation.
+
+\section{Scope and Limitations}
+
+ARDI initially covers land parcels and transactions in Areas A and B, with Tulkarm as the pilot region; buildings and Area C are excluded. It is an authorised internal platform for management, six-dimensional analysis, visualisation, alerts, reporting and human review. Anomaly scores measure unusualness, not fraud probabilities or legal verdicts.
+
+No representative real transaction export or confirmed fraud labels are available. The field-informed simulation does not establish market distributions, real-world fraud prevalence or operational effectiveness. Data quality, historical coverage, geographical availability and class imbalance may affect performance. Real deployment requires authorised data, independent validation and qualified human review.
+
+\section{Report Organisation}
+
+Chapter 2 reviews relevant literature and the research gap. Chapter 3 describes the proposed methodology and design. Implementation and experimental results (Chapter 4), discussion (Chapter 5), and conclusion and future work (Chapter 6) are reserved for the subsequent project phase.
+
+\chapter{Literature Review}
+
+This chapter reviews the theoretical foundations relevant to the ARDI
+project and examines previous work related to Artificial Intelligence,
+Machine Learning, unsupervised learning, anomaly detection,
+fraud detection in transaction systems, synthetic data generation,
+real estate digitalisation, and data-driven decision support.
+
+Particular attention is given to anomaly detection techniques
+that can identify unusual patterns across multiple dimensions
+of land transaction behaviour.
+
+The chapter concludes by comparing the reviewed studies and
+identifying the research gap that the proposed ARDI system
+aims to address, with an emphasis on anomaly detection and
+transaction prioritisation for authorised human review rather
+than the automatic determination of fraudulent activity.
+
+%========================================================
+% 2.1 THEORETICAL BACKGROUND
+%========================================================
+
+\section{Theoretical Background}
+
+\subsection{Artificial Intelligence and Unsupervised Learning}
+
+ARDI applies Artificial Intelligence (AI) and Machine Learning (ML)
+to structured land transaction records to identify unusual patterns
+and support authorised human review. Unsupervised learning is
+particularly relevant because representative real transaction records
+and verified fraud labels are unavailable. The proposed models will
+be fitted without synthetic anomaly labels; those labels will be
+used for validation and experimental evaluation, not legal
+classification. The study focuses on Isolation Forest, Local
+Outlier Factor (LOF), and a rule-based baseline. Deep learning is
+outside the current experimental scope.
+
+\subsection{Anomaly Detection in Land Transactions}
+
+Anomaly detection identifies observations that deviate from expected
+patterns \cite{chandola2009}. Such deviations may reflect data errors,
+rare legitimate behaviour, or circumstances requiring further review.
+A contextual anomaly may appear ordinary in isolation but unusual
+relative to comparable transactions or historical behaviour.
+
+ARDI considers six complementary analytical dimensions:
+\begin{itemize}
+    \item \textbf{Financial:} deviations in transaction values relative
+    to relevant historical or comparable records.
+    \item \textbf{Temporal:} unusual timing or repeated transfers
+    within historical observation windows.
+    \item \textbf{Geographical:} unusual spatial concentrations or
+    deviations relative to comparable locations.
+    \item \textbf{Ownership-related:} unusual changes in ownership
+    histories or fractional shares.
+    \item \textbf{Behavioural:} unusual transaction frequency or
+    repeated interactions among parties.
+    \item \textbf{Administrative:} unusual processing durations,
+    repeated stages or other workflow patterns.
+\end{itemize}
+
+These dimensions are analysed jointly; no individual indicator
+is treated as sufficient evidence of wrongdoing.
+
+\subsection{Isolation Forest}
+
+Isolation Forest identifies anomalies by randomly selecting features
+and split values to partition observations \cite{liu2008}. Observations
+that are relatively easy to isolate tend to have shorter average
+path lengths across the trees. This approach provides an anomaly
+ranking without requiring labelled examples during model fitting.
+In ARDI, Isolation Forest will be evaluated for identifying unusual
+multivariate transaction patterns. Its scores will be interpreted
+as indicators of deviation, not probabilities of fraud.
+
+\subsection{Local Outlier Factor}
+
+Local Outlier Factor (LOF) compares the local density of an
+observation with the densities of its neighbours \cite{breunig2000}.
+An observation with substantially lower relative density may be a
+local anomaly. This complements Isolation Forest by examining
+local deviations that may not be prominent across the entire dataset.
+ARDI will use novelty-mode LOF to score new observations after
+fitting on training data \cite{sklearnoutlier}. Neighbourhood size
+and feature scaling are relevant to its performance and will be
+examined during validation as described in Chapter 3.
+
+\subsection{Rule-Based Baseline}
+
+A rule-based baseline provides an interpretable reference for the
+machine learning approaches. It combines applicable analytical
+indicators using predefined rules and thresholds informed by the
+proposed features and field consultations. Historical reference
+values will be estimated from training observations, with candidate
+thresholds assessed on validation data. Its comparison with the
+machine learning models will help assess whether multivariate
+learning provides additional value within the simulated setting.
+Rule triggers are not evidence of fraud.
+
+\subsection{Synthetic Tabular Data and Contextual Anomalies}
+
+Synthetic tabular data can be generated through statistical, learned
+or rule-driven approaches. Mixed numerical and categorical
+distributions are a recognised modelling challenge \cite{xu2019}.
+ARDI proposes a constraint-driven relational simulator rather than
+a learned generator because representative real training records
+are unavailable. Referential integrity, chronology and fractional
+ownership constraints must be preserved. Satisfying these constraints
+does not establish real-world statistical fidelity. Controlled
+anomaly scenarios will support experimental evaluation across the
+six analytical dimensions.
+
+\subsection{Historical and Geographical Analysis}
+
+Historical analysis relates each land transaction to earlier
+ownership records, party activity, transaction values and
+administrative events. Features must use only information available
+at the analytical reference date. Geographical analysis supports
+location-based comparisons and map visualisation of transaction
+activity. Together, these approaches provide context for identifying
+unusual patterns without treating a location or party characteristic
+alone as evidence of wrongdoing.
+
+\subsection{Anomaly Scores and Human Decision Support}
+
+An anomaly is a deviation from expected patterns, whereas fraud
+generally involves intentional deception or dishonest manipulation.
+An unusual transaction may be legitimate, and fraudulent activity
+may not produce an observable anomaly. ARDI uses anomaly scores to
+rank flagged transactions for authorised human review; these scores
+are not calibrated fraud probabilities. Suspicion may arise following
+further examination, while determining fraud requires appropriate
+evidence, official investigation and qualified human judgment.
+Dashboards, geographical visualisations, alerts and supporting records
+assist review without replacing human assessment.
+
+%========================================================
+% 2.2 RELATED WORK
+%========================================================
+
+\section{Related Work}
+
+Priority is given to Palestinian studies. Because direct machine-learning research on land-transaction anomalies is limited within the reviewed literature, international work supports the technical methodology. Related studies differ in purpose, data and evaluation, and none establishes ARDI's performance.
+
+\subsection{AI and Machine Learning for Auditing and Fraud Detection}
+Mukarker~\cite{mukarker2025} examined AI and machine learning in accounting information systems at industrial companies listed on the Palestine Exchange. The quantitative study analysed 368 valid survey responses from finance and accounting managers using STATA and reported a positive association with auditing and fraud-detection effectiveness. It supports intelligent monitoring in the Palestinian context, but is not a land-transaction classifier and does not analyse ownership or geographical histories.
+
+\subsection{AI-Driven Digitalisation in the Palestinian Construction Sector}
+Omar et al.~\cite{omar2025} identified fragmented workflows, manual procedures, limited digital infrastructure and administrative delays in Palestinian residential construction. Their AI-oriented framework covers design, permitting, planning, procurement, construction and monitoring. It supports workflow digitalisation, but does not evaluate individual land transactions or anomaly detection.
+
+\subsection{Digital Real Estate Platforms in Palestine}
+Palmas RealEstate~\cite{palmas2025} integrates listings, customer relationship management, administrative tools, virtual tours, AI-supported communication and dashboards. AqarKey~\cite{aqarkey2025} supports property search, viewing, booking, maps, external APIs and customised user interfaces. Both demonstrate local property-service integration; neither documents the transaction-level anomaly-scoring and human-review workflow proposed by ARDI. Table~\ref{tab:software_platforms_comparison} compares their documented functions, not model accuracy.
+
+\subsection{Anomaly Detection and Synthetic Tabular Data Research}
+Liu et al.~\cite{liu2008} benchmarked isolation-based detection and Breunig et al.~\cite{breunig2000} introduced local density-based outlier scores. These motivate comparing global and local deviations. Xu et al.~\cite{xu2019} evaluated CTGAN on mixed-type tabular data; ARDI uses a constraint-driven simulator instead because representative real records are unavailable. Chandola et al.~\cite{chandola2009} review anomaly detection and contextual assumptions. These methodological foundations do not establish fraud-detection accuracy on land records.
+
+\subsection{Palestinian Land Records and Ownership Protection}
+
+Nazzal~\cite{nazzal2016} examines land and property leakage in the
+West Bank through a documentary and legal discussion of companies,
+property transactions and the surrounding legal environment. This
+historical work provides context for ARDI's motivation to support
+ownership protection and the review of potentially irregular transfers.
+It is not a machine learning study and does not provide validated
+anomaly labels or detection performance. An analytical flag alone
+cannot establish unlawful transfer or wrongdoing.
+
+Jawabra~\cite{jawabra2025} examined the relationship between property
+tax records and land and water settlement in five northern West Bank
+governorates, including Tulkarm. The mixed-methods study analysed
+400,277 tax records using SPSS alongside legal and documentary analysis.
+It identified statistically significant differences in recorded areas
+and classifications across governorates and record types, and recommended
+modernised procedures and digital record management. This motivates
+attention to record consistency and administrative and geographical
+context in ARDI, but does not establish transaction anomaly labels.
+
+Bawab~\cite{bawab2026} used descriptive and analytical legal methods
+to examine land settlement legislation and its practical challenges in
+Palestine. The thesis identified difficulties arising from overlapping
+historical legislation and recommended legal and institutional measures
+to protect ownership rights. Its findings support the need to interpret
+administrative irregularities in context rather than treating them as
+proof of wrongdoing. The work does not evaluate an anomaly detector.
+
+El-Hallaq and El-Sheikh Eid~\cite{elhallaq2020} evaluated land
+registration in the Gaza Strip, including the limited use of GIS in
+record management. Their assessment supports the relevance of integrating
+spatial information with administrative records. However, the setting
+and registration procedures differ from the proposed Tulkarm pilot,
+and the study does not validate transaction-level anomaly detection.
+
+\subsection{Anomaly Detection in Real Estate and Land Markets}
+
+Le et al.~\cite{le2025egcn} developed a graph-based framework that
+combines multivariate information, regional anomaly detection and
+cluster-specific forecasting. Their evaluation used real estate data
+from Australia, the United Kingdom and the United States, including
+UK Land Registry transaction records. The authors reported improved
+forecasting errors when regions with atypical market behaviour were
+modelled separately. This supports the relevance of geographical and
+temporal context in ARDI. However, the study evaluates regional market
+patterns and forecasting, rather than individual land transactions,
+party relationships, ownership histories or administrative workflows.
+Its forecasting metrics cannot be interpreted as transaction-level
+anomaly detection accuracy.
+
+\subsection{Anomaly Detection in Financial Transactions}
+
+Razia et al.~\cite{razia2026} investigated financial disclosure and
+bank stability using 49 annual observations from seven Palestinian
+banks over 2019--2025. The exploratory study, involving researchers
+from Palestine Technical University -- Kadoorie among other institutions,
+combined econometric analysis with machine learning, including Isolation
+Forest. Its use of unusual financial observations to inform further
+forensic review is relevant to ARDI's decision-support approach. However,
+bank-year observations differ from individual land transactions, and
+its results cannot establish land transaction detection performance.
+
+Vanini et al.~\cite{vanini2023payment} investigated online payment
+fraud using real banking data with substantial class imbalance. Their
+framework combines Isolation Forest, Local Outlier Factor and supervised
+bagged decision trees, followed by score aggregation and economic
+optimisation. The authors reported reduced expected and unexpected losses relative
+to static rules and a low false positive rate for their framework. These findings motivate the
+comparison of isolation-based and local-density methods with a rule-based
+baseline, as well as the assessment of false alerts in ARDI. However,
+their ensemble uses supervision and targets payment fraud; its reported
+financial outcomes cannot be transferred to simulated land transactions.
+
+Desai et al.~\cite{desai2025payment} proposed a layered monitoring
+framework for high-value payment systems, using an initial supervised
+screening stage followed by unsupervised anomaly scoring. Their work
+addresses the scarcity of genuine abnormal payments by evaluating
+manipulated transactions alongside Canadian payment records. The
+approach is relevant to ARDI because it separates unusual observations
+from more detailed analytical prioritisation and illustrates the use of
+controlled anomaly scenarios when naturally occurring examples are scarce.
+ARDI instead proposes a field-informed relational simulator and compares
+standalone unsupervised models with a rule-based baseline. Results from
+payment systems do not validate the proposed land transaction simulator
+or its detection performance.
+
+\clearpage
+\section{Comparison of Related Work}
+Studies are compared by research type, not ranked across incomparable datasets or tasks.
+\subsection{Experimental and Technical Studies}
+The proposed ARDI experiment has no measured results yet.
+
+\begin{table}[H]
+\centering
+\small
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\caption{Comparison of experimental and technical studies}\label{tab:related_work_comparison}
+\begin{tabular}{|L{2.55cm}|L{3.15cm}|L{3.35cm}|L{4.7cm}|}
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Study}} & \textcolor{white}{\textbf{Method}} & \textcolor{white}{\textbf{Data}} & \textcolor{white}{\textbf{Evaluation and findings}} \\ \hline
+\rowcolor{ArdiVeryLightGreen} Liu et al.~\cite{liu2008} & Isolation Forest & Benchmark datasets & AUC and runtime; benchmark evaluation of isolation-based detection. \\ \hline
+Breunig et al.~\cite{breunig2000} & Local Outlier Factor & Experimental datasets & Local density-based outlier scores; demonstrates local deviations. \\ \hline
+\rowcolor{ArdiVeryLightGreen} Xu et al.~\cite{xu2019} & CTGAN & Mixed-type tabular benchmarks & Distribution and machine learning utility; evaluates synthetic generation, not land anomaly detection. \\ \hline
+Le et al.~\cite{le2025egcn} & Graph-based regional anomaly analysis and forecasting & Real estate data from Australia, the UK and the US & Forecasting errors improved with separate modelling of atypical regions; not individual transaction detection. \\ \hline
+\rowcolor{ArdiVeryLightGreen} Vanini et al.~\cite{vanini2023payment} & IF, LOF, supervised trees and score aggregation & Real banking payment data & False positives and economic losses; reported lower losses than static rules. \\ \hline
+Desai et al.~\cite{desai2025payment} & Supervised screening and unsupervised anomaly scoring & Canadian payment records with manipulated transactions & Evaluation of controlled abnormal payments; different task and data from ARDI. \\ \hline
+\rowcolor{ArdiVeryLightGreen} Razia et al.~\cite{razia2026} & Econometric analysis and ML, including IF & 49 bank-year observations from seven Palestinian banks & Exploratory financial anomaly analysis; not validated transaction-level fraud detection. \\ \hline
+ARDI (proposed) & Isolation Forest, novelty-mode LOF and rule-based baseline & Field-informed synthetic land transactions & AP, precision, recall, F1 and review workload; experiments pending. \\ \hline
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Palestinian Contextual and Applied Studies}
+
+These studies inform the Palestinian legal, administrative, geographical
+and financial context, including land leakage and ownership protection.
+Their contributions are compared by research approach and relevance,
+not by anomaly-detection accuracy.
+
+\begin{table}[H]
+\centering
+\small
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\caption{Comparison of Palestinian contextual and applied studies}\label{tab:contextual_studies_comparison}
+\begin{tabular}{|L{2.55cm}|L{3.15cm}|L{3.35cm}|L{4.7cm}|}
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Study}} & \textcolor{white}{\textbf{Focus}} & \textcolor{white}{\textbf{Approach}} & \textcolor{white}{\textbf{Findings and relevance}} \\ \hline
+\rowcolor{ArdiVeryLightGreen} Nazzal~\cite{nazzal2016} & Land and property leakage in the West Bank & Documentary and legal discussion & Context for ownership protection and review of irregular transfers; no detector evaluation. \\ \hline
+El-Hallaq and El-Sheikh Eid~\cite{elhallaq2020} & Land registration in Gaza & Registration-system assessment & Supports integration of GIS and administrative records; different registration setting. \\ \hline
+\rowcolor{ArdiVeryLightGreen} Jawabra~\cite{jawabra2025} & Property tax and land settlement records & 400,277 records; SPSS and legal/documentary analysis & Record inconsistencies motivate data quality and contextual features. \\ \hline
+Bawab~\cite{bawab2026} & Palestinian land settlement legislation & Descriptive and analytical legal research & Overlapping legislation and institutional challenges motivate contextual human review. \\ \hline
+\rowcolor{ArdiVeryLightGreen} Mukarker~\cite{mukarker2025} & AI in Palestinian accounting and auditing & Quantitative survey; 368 responses & Reported positive association with auditing and fraud detection effectiveness; not a transaction classifier. \\ \hline
+Omar et al.~\cite{omar2025} & Palestinian construction digitalisation & AI application framework & Supports workflow digitalisation; not an anomaly-detection experiment. \\ \hline
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection{Software Platforms}
+Only documented platform capabilities are compared; ARDI features are proposed.
+
+\begin{table}[H]
+\centering
+\small
+\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Functional comparison of real estate platforms and proposed ARDI}\label{tab:software_platforms_comparison}
+\begin{tabular}{|L{3.0cm}|L{3.0cm}|L{3.0cm}|L{4.75cm}|}
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Feature}} & \textcolor{white}{\textbf{Palmas}} & \textcolor{white}{\textbf{AqarKey}} & \textcolor{white}{\textbf{ARDI (proposed)}} \\ \hline
+\rowcolor{ArdiVeryLightGreen} Primary purpose & Brokerage and property management & Property search and services & Land transaction monitoring and ownership protection support \\ \hline
+Property information & Listings and management & Property search and viewing & Land parcels, parties and ownership records \\ \hline
+\rowcolor{ArdiVeryLightGreen} Commercial services & Documented & Documented & Outside initial scope \\ \hline
+Map integration & Not established in reviewed description & Documented & Proposed geographical visualisation and analysis \\ \hline
+\rowcolor{ArdiVeryLightGreen} Analytical dashboards & Documented & Not established in reviewed description & Proposed monitoring dashboards and reports \\ \hline
+Transaction anomaly detection and scoring & Not documented & Not documented & Proposed IF, LOF and rules; anomaly scores \\ \hline
+\rowcolor{ArdiVeryLightGreen} Six-dimensional transaction analysis & Not documented & Not documented & Proposed financial, temporal, geographical, ownership-related, behavioural and administrative analysis \\ \hline
+Flagged-case review workflow & Not documented & Not documented & Proposed alerts and authorised human review \\ \hline
+\end{tabular}
+\end{table}
+
+The foundational anomaly-detection survey~\cite{chandola2009},
+precision--recall evaluation study~\cite{saito2015} and scikit-learn
+technical documentation~\cite{sklearnoutlier} support the theoretical
+and methodological choices rather than serving as comparable platform
+or land transaction experiments.
+
+\section{Research Gap}
+
+Palestinian studies address land leakage, settlement, record quality, digital platforms and financial analysis; international work covers regional market and payment anomalies. None of the reviewed studies validates ARDI's transaction-level, six-dimensional workflow. ARDI proposes a field-informed relational simulation, point-in-time features, comparative detection and authorised human review. Evaluation is limited to simulation; real-world leakage detection and nationwide novelty remain unestablished.
+
+\chapter{Methodology and System Design}
+\label{chap:methodology}
+
+This chapter specifies the proposed software design, data, analytical methodology and interface mock-ups; implementation and quantitative results are not yet established.
+
+\section{System Overview}
+\label{sec:system_overview}
+
+ARDI is a proposed web-based decision-support platform for land transactions in Areas A and B, using Tulkarm as the pilot region. It supports authorised monitoring and ownership protection, including review of potentially irregular transfers, without establishing land leakage or fraud. The field-informed synthetic records are not official transaction data.
+
+The pipeline links seven components: (1) collection and generation of relational records; (2) database storage of parcels, parties, transactions, ownership and workflow history; (3) data validation and preprocessing; (4) point-in-time feature construction across six analytical dimensions; (5) anomaly scoring using Isolation Forest, novelty-mode LOF and rules; (6) dashboards, maps, reports and alerts; and (7) authorised human review. The field evidence, data assumptions and experimental decisions are specified in Sections~\ref{sec:dataset_description}--\ref{sec:evaluation_metrics}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{system_architecture.png}
+    \caption{Proposed overall system architecture of ARDI}
+    \label{fig:ardi_system_architecture}
+\end{figure}
+
+\section{Functional and Non-Functional Requirements}
+\label{sec:system_requirements}
+
+\subsection{Functional Requirements}
+
+The proposed system shall provide the following capabilities:
+
+\begin{enumerate}[label=\textbf{FR\arabic*:},leftmargin=2cm,itemsep=1pt,parsep=0pt,topsep=3pt]
+\item \textbf{User Authentication:} Secure login and logout for authorised users.
+\item \textbf{Role-Based Access Control:} Restrict data and operations by role and permission.
+\item \textbf{User Management:} Create, update, activate and deactivate accounts; manage permissions.
+\item \textbf{Property Management:} Add, view, update and search parcel records.
+\item \textbf{Party Management:} Manage individuals, companies, institutions and other legal entities.
+\item \textbf{Transaction Management:} Create, view and update transactions under assigned permissions.
+\item \textbf{Transaction Type Management:} Support type-specific roles and applicable fields; do not require buyers, sellers or prices for every type.
+\item \textbf{Ownership Management:} Manage single and multiple owners and fractional shares.
+\item \textbf{Ownership History Tracking:} Preserve prior owners, ownership periods, acquisition types and share changes.
+\item \textbf{Transaction Workflow Tracking:} Preserve the nine stages, occurrences, responsible employees, timestamps, notes and backward transitions.
+\item \textbf{Legal Authorization Management:} Record principals, representatives, authorizations, validity and transaction-specific verification.
+\item \textbf{Cadastral History Management:} Preserve provisional/final identifiers, historical parcel attributes and lineage.
+\item \textbf{Property Valuation and Fee Management:} Separate declared sale prices, full-parcel/share assessments, fee bases and fees; configure rules by type.
+\item \textbf{Ownership Share Validation:} Validate exact fractions, available shares and total-share constraints for complete ownership records.
+\item \textbf{Registration Authority Management:} Associate records with responsible offices.
+\item \textbf{Data Import and Validation:} Import structured records subject to validation.
+\item \textbf{Search and Filtering:} Search and filter parcels, parties, transactions, ownership records and results.
+\item \textbf{Historical Data Analysis:} Analyse financial, temporal, geographical, ownership, behavioural and administrative history.
+\item \textbf{Anomaly Detection:} Identify unusual patterns using analytical and machine learning methods.
+\item \textbf{Anomaly Scoring:} Produce anomaly scores and supporting indicators for review prioritisation.
+\item \textbf{AI Alerts:} Generate alerts with supporting analytical indicators.
+\item \textbf{Case and Investigation Management:} Review flagged cases, create cases, record observations and update review status.
+\item \textbf{Managerial Supervision:} Supervise transactions, activities and investigation progress.
+\item \textbf{Interactive Dashboard:} Present statistics, trends, KPIs and anomaly indicators.
+\item \textbf{Geographical Analysis:} Visualise and analyse transactions by available locations.
+\item \textbf{Report Generation:} Generate analytical and statistical reports by period.
+\item \textbf{Customised Dashboards:} Customise authorised analytical views.
+\item \textbf{AI Model Management:} Monitor model versions, status and available evaluation indicators.
+\item \textbf{Data Source Management:} Manage and monitor supported sources.
+\item \textbf{Audit Logging:} Record responsible user, timestamp and relevant previous/updated values for significant operations.
+\item \textbf{System Settings:} Manage authorised configuration and operational settings.
+\item \textbf{Human Decision Support:} Present anomalies for qualified human review, not automatic legal determination.
+\end{enumerate}
+
+\subsection{Non-Functional Requirements}
+
+The following are design requirements; performance, security and availability targets remain subject to implementation tests.
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{1.4cm}|
+L{3.0cm}|
+X|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{ID}}
+&
+\textcolor{white}{\textbf{Category}}
+&
+\textcolor{white}{\textbf{Requirement}}
+\\
+
+\hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+NFR01 & Security &
+The system shall protect information against
+unauthorised access through authentication,
+access control, and secure data handling.
+
+\\ \hline
+
+NFR02 & Privacy &
+The system shall minimise unnecessary exposure
+of personal and sensitive information.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+NFR03 & Performance &
+The system shall provide acceptable response times
+for common operations, data retrieval, and analytical
+tasks. Performance targets will be refined during
+implementation and testing.
+
+\\ \hline
+
+NFR04 & Scalability &
+The system shall accommodate increases in the
+number of property, party, transaction, and
+ownership records.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+NFR05 & Usability &
+The system shall provide a clear, consistent,
+and user-friendly interface with Arabic language
+support.
+
+\\ \hline
+
+NFR06 & Reliability &
+The system shall perform supported operations
+consistently and provide appropriate error
+handling mechanisms.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+NFR07 & Data Integrity &
+The system shall maintain valid relationships,
+ownership shares, chronological consistency,
+and accurate historical records.
+
+\\ \hline
+
+NFR08 & Maintainability &
+The system shall follow a modular design that
+supports maintenance, testing, and future
+extensions.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+NFR09 & Explainability &
+Anomaly detection results shall include relevant
+indicators or supporting information to assist
+human interpretation.
+
+\\ \hline
+
+NFR10 & Auditability &
+The system shall maintain traceable records of
+significant operations and authorised data
+modifications.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+NFR11 & Availability &
+The system shall be accessible to authorised
+users during the intended operational periods.
+
+\\ \hline
+
+NFR12 & Reproducibility &
+Synthetic data generation, data preprocessing,
+and machine learning experiments shall be
+documented to support reproducibility.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+NFR13 & Recoverability &
+The system shall support suitable backup and
+recovery mechanisms to reduce the risk of
+data loss.
+
+\\ \hline
+
+NFR14 & Accountability &
+Significant operations shall be associated with
+the responsible user to support administrative
+accountability.
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Proposed non-functional requirements of ARDI}
+\label{tab:non_functional_requirements}
+
+\end{table}
+
+\section{Use Case Diagram}
+\label{sec:use_case_diagram}
+
+\subsection{System Actors}
+
+Employees manage authorised land, party and transaction records and review alerts; managers supervise transactions, investigations, reports and audit information; administrators manage accounts, permissions, configurations, data sources, model information and logs. Owners and transaction parties are domain entities, not direct platform actors. All operations are subject to role-based access.
+
+\subsection{Use Case Model}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.95\textwidth,
+        height=0.78\textheight,
+        keepaspectratio
+    ]{use_case_diagram.png}
+    \caption{Proposed use case diagram of ARDI}
+    \label{fig:ardi_use_case}
+\end{figure}
+
+\subsection{Use Case Descriptions}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{1.0cm}|
+L{2.7cm}|
+L{2.4cm}|
+L{4.2cm}|
+L{3.0cm}|
+}
+
+\caption{Main use case descriptions of ARDI}
+\label{tab:use_case_descriptions}
+\\
+
+\hline
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Use Case}} &
+\textcolor{white}{\textbf{Actor}} &
+\textcolor{white}{\textbf{Description}} &
+\textcolor{white}{\textbf{Precondition}}
+\\ \hline
+
+\endfirsthead
+
+\hline
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{ID}} &
+\textcolor{white}{\textbf{Use Case}} &
+\textcolor{white}{\textbf{Actor}} &
+\textcolor{white}{\textbf{Description}} &
+\textcolor{white}{\textbf{Precondition}}
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC01 & Login &
+All actors &
+Authenticate and access authorised
+system functionalities. &
+Active user account.
+\\ \hline
+
+UC02 & Manage Properties &
+Employee, Manager &
+Add, view, search, and update
+property records. &
+Authenticated user with relevant
+permissions.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC03 & Manage Parties &
+Employee, Manager &
+Manage information associated
+with individuals and legal entities. &
+Authenticated user with relevant
+permissions.
+\\ \hline
+
+UC04 & Manage Transactions &
+Employee, Manager &
+Create, view, and modify
+real estate transaction records. &
+Relevant records and permissions
+are available.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC05 & Review Ownership History &
+Employee, Manager &
+Examine current and historical
+ownership records and shares. &
+Property record exists.
+\\ \hline
+
+UC06 & View Dashboard &
+Employee, Manager &
+View statistics, trends, and
+analytical indicators. &
+Authenticated user.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC07 & Review AI Alerts &
+Employee, Manager &
+Examine anomaly scores and
+supporting analytical indicators. &
+An analytical alert exists.
+\\ \hline
+
+UC08 & Manage Investigation Cases &
+Employee, Manager &
+Create cases, record observations,
+and update investigation statuses. &
+Relevant activity or case exists.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC09 & Supervise Transactions &
+Manager &
+Review transactions and monitor
+administrative workflow progress. &
+Authenticated manager.
+\\ \hline
+
+UC10 & Generate Reports &
+Employee, Manager &
+Generate statistical and
+analytical reports. &
+Relevant data is available.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC11 & View Audit Logs &
+Manager, Administrator &
+Review recorded user activities
+and authorised modifications. &
+Relevant audit permissions.
+\\ \hline
+
+UC12 & Manage Users &
+Administrator &
+Create, modify, activate,
+and deactivate user accounts. &
+Authenticated administrator.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC13 & Manage Permissions &
+Administrator &
+Assign and update user roles
+and access permissions. &
+Authenticated administrator.
+\\ \hline
+
+UC14 & Monitor AI Models &
+Administrator &
+Review model information,
+versions, and operational status. &
+AI model information exists.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC15 & Manage Data Sources &
+Administrator &
+Configure and monitor supported
+data sources. &
+Authenticated administrator.
+\\ \hline
+
+UC16 & Manage System Settings &
+Administrator &
+Manage technical and operational
+system configurations. &
+Authenticated administrator.
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+UC17 & Logout &
+All actors &
+Terminate the current
+authenticated session. &
+Active user session.
+\\ \hline
+
+\end{longtable}
+}
+
+\section{Database Design and ERD}
+\label{sec:database_design}
+
+ARDI adopts a proposed relational database to preserve the connections between land parcels, ownership rights, transactions, administrative activities and analytical results. The design is informed by the field visit and professional consultations described in Section~\ref{sec:dataset_description}. It is an application-level design, not a reproduction of the official database schema.
+
+\subsection{Database Structure}
+The proposed schema contains 23 entities organised into land and ownership records, transaction administration, and application access and analytical review. Stable internal identifiers are used independently of cadastral numbers. A title deed is associated with the relevant parcel and ownership records rather than assumed to have a separate permanent deed number.
+
+Parcel identifiers and attributes are versioned to preserve provisional and final cadastral numbers, changes in area and historical registration information. The proposed registration states are unregistered, under settlement and registered; these are application-level representations of the reported settlement pathway. The initial geographical scope is Areas A and B, with Tulkarm as the pilot region.
+
+\subsection{Entity Relationship Diagrams}
+The ERD is divided into three views for readability. Repeated entities refer to the same database tables. Each connector represents a foreign-key relationship; multiple references between the same pair are grouped for clarity. A parent may have zero or more dependent records; each required foreign key references one parent, whereas optional foreign keys may be absent. The diagrams show key attributes; the complete proposed attribute dictionary follows.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.70\textheight,keepaspectratio]{erd_1.png}
+    \caption{Land, ownership and cadastral records ERD}
+    \label{fig:erd_1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.70\textheight,keepaspectratio]{erd_2.png}
+    \caption{Transaction administration and legal representation ERD}
+    \label{fig:erd_2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth,height=0.70\textheight,keepaspectratio]{erd_3.png}
+    \caption{Application access and analytical review ERD}
+    \label{fig:erd_3}
+\end{figure}
+
+\subsection{Entity Attributes and Data Types}
+The following dictionary specifies the proposed logical attributes. PK denotes primary key, FK denotes foreign key, NN denotes required, UQ denotes unique and required, and O denotes optional. Foreign keys are required unless explicitly marked optional. The two fields of Role\_\allowbreak{}Permissions form a composite primary key. Types are illustrative SQL types; exact precision, timestamp policy and constraints will be finalised during implementation. Monetary values and areas will use fixed-precision numeric types rather than floating-point storage.
+
+{\small\singlespacing\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{|L{5.5cm}|L{2.5cm}|L{5.8cm}|}
+
+\caption{Logical data dictionary: parcels, parties and ownership} \\
+
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Attribute}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Constraint / reference}} \\ \hline
+
+\endfirsthead
+
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Attribute}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Constraint / reference}} \\ \hline
+
+\endhead
+
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Authorities}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+authority\_\allowbreak{}id & BIGINT & PK \\ \hline
+name & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+authority\_\allowbreak{}type & TEXT & NN \\ \hline
+governorate & TEXT & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Properties}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+property\_\allowbreak{}id & BIGINT & PK \\ \hline
+authority\_\allowbreak{}id & BIGINT & FK Authorities \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+created\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+retired\_\allowbreak{}at & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+notes & TEXT & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Property\_\allowbreak{}Identifier\_\allowbreak{}History}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+identifier\_\allowbreak{}id & BIGINT & PK \\ \hline
+property\_\allowbreak{}id & BIGINT & FK Properties \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+governorate & TEXT & NN \\ \hline
+locality & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+basin\_\allowbreak{}number & TEXT & O \\ \hline
+basin\_\allowbreak{}name & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+parcel\_\allowbreak{}number & TEXT & O \\ \hline
+identifier\_\allowbreak{}type & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+valid\_\allowbreak{}from & TIMESTAMP & NN \\ \hline
+valid\_\allowbreak{}to & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+recorded\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Property\_\allowbreak{}Versions}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+version\_\allowbreak{}id & BIGINT & PK \\ \hline
+property\_\allowbreak{}id & BIGINT & FK Properties \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+area\_\allowbreak{}sqm & NUMERIC & O \\ \hline
+land\_\allowbreak{}classification & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+zoning\_\allowbreak{}type & TEXT & O \\ \hline
+area\_\allowbreak{}classification & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+registration\_\allowbreak{}status & TEXT & NN \\ \hline
+registration\_\allowbreak{}date & DATE & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+latitude & NUMERIC & O \\ \hline
+longitude & NUMERIC & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+valid\_\allowbreak{}from & TIMESTAMP & NN \\ \hline
+valid\_\allowbreak{}to & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+recorded\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Parties}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+party\_\allowbreak{}id & BIGINT & PK \\ \hline
+party\_\allowbreak{}type & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+name & TEXT & NN \\ \hline
+identity\_\allowbreak{}document\_\allowbreak{}type & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+identity\_\allowbreak{}document\_\allowbreak{}number & TEXT & O \\ \hline
+organization\_\allowbreak{}registration\_\allowbreak{}number & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+notes & TEXT & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Transactions}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+transaction\_\allowbreak{}id & BIGINT & PK \\ \hline
+authority\_\allowbreak{}id & BIGINT & FK Authorities \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+transaction\_\allowbreak{}type & TEXT & NN \\ \hline
+official\_\allowbreak{}reference & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+opening\_\allowbreak{}date & TIMESTAMP & NN \\ \hline
+transfer\_\allowbreak{}date & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+registration\_\allowbreak{}date & TIMESTAMP & O \\ \hline
+title\_\allowbreak{}deed\_\allowbreak{}issue\_\allowbreak{}date & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+declared\_\allowbreak{}sale\_\allowbreak{}price & NUMERIC & O \\ \hline
+fee\_\allowbreak{}assessment\_\allowbreak{}value & NUMERIC & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+registration\_\allowbreak{}fee\_\allowbreak{}rate & NUMERIC & O \\ \hline
+registration\_\allowbreak{}fee & NUMERIC & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+fee\_\allowbreak{}payment\_\allowbreak{}method & TEXT & O \\ \hline
+currency & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+preemption\_\allowbreak{}applicable & BOOLEAN & O \\ \hline
+notes & TEXT & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Transaction\_\allowbreak{}Properties}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+transaction\_\allowbreak{}property\_\allowbreak{}id & BIGINT & PK \\ \hline
+transaction\_\allowbreak{}id & BIGINT & FK Transactions \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+property\_\allowbreak{}id & BIGINT & FK Properties \\ \hline
+parcel\_\allowbreak{}role & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+estimated\_\allowbreak{}property\_\allowbreak{}value & NUMERIC & O \\ \hline
+estimated\_\allowbreak{}share\_\allowbreak{}value & NUMERIC & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+valuation\_\allowbreak{}date & TIMESTAMP & O \\ \hline
+share\_\allowbreak{}numerator & BIGINT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+share\_\allowbreak{}denominator & BIGINT & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Transaction\_\allowbreak{}Parties}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+transaction\_\allowbreak{}party\_\allowbreak{}id & BIGINT & PK \\ \hline
+transaction\_\allowbreak{}id & BIGINT & FK Transactions \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+party\_\allowbreak{}id & BIGINT & FK Parties \\ \hline
+party\_\allowbreak{}role & TEXT & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Ownership\_\allowbreak{}History}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+ownership\_\allowbreak{}id & BIGINT & PK \\ \hline
+property\_\allowbreak{}id & BIGINT & FK Properties \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+party\_\allowbreak{}id & BIGINT & FK Parties \\ \hline
+share\_\allowbreak{}numerator & BIGINT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+share\_\allowbreak{}denominator & BIGINT & NN \\ \hline
+start\_\allowbreak{}date & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+end\_\allowbreak{}date & TIMESTAMP & O \\ \hline
+acquisition\_\allowbreak{}transaction\_\allowbreak{}id & BIGINT & FK Transactions optional \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+disposal\_\allowbreak{}transaction\_\allowbreak{}id & BIGINT & FK Transactions optional \\ \hline
+recorded\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Property\_\allowbreak{}Lineage}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+lineage\_\allowbreak{}id & BIGINT & PK \\ \hline
+source\_\allowbreak{}property\_\allowbreak{}id & BIGINT & FK Properties \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+result\_\allowbreak{}property\_\allowbreak{}id & BIGINT & FK Properties \\ \hline
+transaction\_\allowbreak{}id & BIGINT & FK Transactions \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+effective\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+relation\_\allowbreak{}type & TEXT & NN \\ \hline
+
+\end{longtable}
+
+}
+
+{\small\singlespacing\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{|L{5.5cm}|L{2.5cm}|L{5.8cm}|}
+
+\caption{Logical data dictionary: transaction workflow and authorizations} \\
+
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Attribute}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Constraint / reference}} \\ \hline
+
+\endfirsthead
+
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Attribute}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Constraint / reference}} \\ \hline
+
+\endhead
+
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Transaction\_\allowbreak{}Stage\_\allowbreak{}History}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+stage\_\allowbreak{}history\_\allowbreak{}id & BIGINT & PK \\ \hline
+transaction\_\allowbreak{}id & BIGINT & FK Transactions \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+employee\_\allowbreak{}id & BIGINT & FK Users \\ \hline
+sequence\_\allowbreak{}number & INTEGER & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+from\_\allowbreak{}stage & TEXT & O \\ \hline
+to\_\allowbreak{}stage & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+transition\_\allowbreak{}date & TIMESTAMP & NN \\ \hline
+completed\_\allowbreak{}at & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+notes & TEXT & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Authorizations}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+authorization\_\allowbreak{}id & BIGINT & PK \\ \hline
+principal\_\allowbreak{}party\_\allowbreak{}id & BIGINT & FK Parties \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+representative\_\allowbreak{}party\_\allowbreak{}id & BIGINT & FK Parties \\ \hline
+authorization\_\allowbreak{}reference & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+issue\_\allowbreak{}date & DATE & O \\ \hline
+expiry\_\allowbreak{}date & DATE & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+authorization\_\allowbreak{}scope & TEXT & O \\ \hline
+notes & TEXT & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Transaction\_\allowbreak{}Authorizations}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+transaction\_\allowbreak{}authorization\_\allowbreak{}id & BIGINT & PK \\ \hline
+transaction\_\allowbreak{}id & BIGINT & FK Transactions \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+authorization\_\allowbreak{}id & BIGINT & FK Authorizations \\ \hline
+verification\_\allowbreak{}status & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+verified\_\allowbreak{}by & BIGINT & FK Users optional \\ \hline
+verified\_\allowbreak{}at & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+notes & TEXT & O \\ \hline
+
+\end{longtable}
+
+}
+
+{\small\singlespacing\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{|L{5.5cm}|L{2.5cm}|L{5.8cm}|}
+
+\caption{Logical data dictionary: access control and analytical review} \\
+
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Attribute}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Constraint / reference}} \\ \hline
+
+\endfirsthead
+
+\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Attribute}} & \textcolor{white}{\textbf{Type}} & \textcolor{white}{\textbf{Constraint / reference}} \\ \hline
+
+\endhead
+
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Roles}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+role\_\allowbreak{}id & BIGINT & PK \\ \hline
+role\_\allowbreak{}name & TEXT & UQ \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Permissions}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+permission\_\allowbreak{}id & BIGINT & PK \\ \hline
+permission\_\allowbreak{}name & TEXT & UQ \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Role\_\allowbreak{}Permissions}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+role\_\allowbreak{}id & BIGINT & PK, FK Roles \\ \hline
+permission\_\allowbreak{}id & BIGINT & PK, FK Permissions \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Users}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+user\_\allowbreak{}id & BIGINT & PK \\ \hline
+role\_\allowbreak{}id & BIGINT & FK Roles \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+authority\_\allowbreak{}id & BIGINT & FK Authorities optional \\ \hline
+employee\_\allowbreak{}reference & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+full\_\allowbreak{}name & TEXT & NN \\ \hline
+username & TEXT & UQ \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+password\_\allowbreak{}hash & TEXT & NN \\ \hline
+is\_\allowbreak{}active & BOOLEAN & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Audit\_\allowbreak{}Logs}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+audit\_\allowbreak{}id & BIGINT & PK \\ \hline
+user\_\allowbreak{}id & BIGINT & FK Users optional \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+action & TEXT & NN \\ \hline
+entity\_\allowbreak{}type & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+entity\_\allowbreak{}reference & TEXT & O \\ \hline
+event\_\allowbreak{}time & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+details & JSON & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{AI\_\allowbreak{}Models}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+model\_\allowbreak{}id & BIGINT & PK \\ \hline
+model\_\allowbreak{}name & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+model\_\allowbreak{}version & TEXT & NN \\ \hline
+training\_\allowbreak{}dataset\_\allowbreak{}version & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+configuration & JSON & NN \\ \hline
+artifact\_\allowbreak{}reference & TEXT & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+created\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Anomaly\_\allowbreak{}Results}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+result\_\allowbreak{}id & BIGINT & PK \\ \hline
+model\_\allowbreak{}id & BIGINT & FK AI\_\allowbreak{}Models \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+transaction\_\allowbreak{}id & BIGINT & FK Transactions \\ \hline
+reference\_\allowbreak{}date & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+analysis\_\allowbreak{}date & TIMESTAMP & NN \\ \hline
+raw\_\allowbreak{}score & NUMERIC & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+display\_\allowbreak{}score & NUMERIC & O \\ \hline
+threshold & NUMERIC & O \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+supporting\_\allowbreak{}indicators & JSON & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Alerts}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+alert\_\allowbreak{}id & BIGINT & PK \\ \hline
+result\_\allowbreak{}id & BIGINT & FK Anomaly\_\allowbreak{}Results \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+priority & TEXT & NN \\ \hline
+alert\_\allowbreak{}status & TEXT & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+created\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Investigation\_\allowbreak{}Cases}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+case\_\allowbreak{}id & BIGINT & PK \\ \hline
+alert\_\allowbreak{}id & BIGINT & FK Alerts \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+assigned\_\allowbreak{}user\_\allowbreak{}id & BIGINT & FK Users optional \\ \hline
+created\_\allowbreak{}by & BIGINT & FK Users \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+case\_\allowbreak{}status & TEXT & NN \\ \hline
+created\_\allowbreak{}at & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+closed\_\allowbreak{}at & TIMESTAMP & O \\ \hline
+\rowcolor{ArdiLightGreen}\multicolumn{3}{|l|}{\textbf{Case\_\allowbreak{}Reviews}} \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+review\_\allowbreak{}id & BIGINT & PK \\ \hline
+case\_\allowbreak{}id & BIGINT & FK Investigation\_\allowbreak{}Cases \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+reviewer\_\allowbreak{}id & BIGINT & FK Users \\ \hline
+review\_\allowbreak{}date & TIMESTAMP & NN \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+decision & TEXT & O \\ \hline
+notes & TEXT & O \\ \hline
+
+\end{longtable}
+
+}
+
+\subsection{Relationships and Integrity Constraints}
+\begin{itemize}
+\item Transactions and parcels, and transactions and parties, have many-to-many relationships through their respective association tables. Participant roles depend on the transaction type. Duplicate associations with the same role will be prevented.
+\item Ownership history links a party to a parcel over a defined interval. Positive fractional shares must not exceed one; active shares must sum to one for complete and resolved ownership records. Incomplete ownership states must be distinguished rather than artificially balanced. Changes are recorded atomically with the corresponding transaction.
+\item Cadastral identifiers must be unique within their relevant locality, authority, identifier category and validity interval when assigned. Historical and current versions must not overlap for the same parcel. Unregistered parcels may lack assigned cadastral numbers.
+\item Property lineage preserves the source and resulting parcels for subdivision, partition and consolidation. A parcel retaining its cadastral number may retain its internal identity; the change in area is then preserved through property versions, rather than a self-referencing lineage edge. New parcels receive distinct internal identifiers.
+\item Transaction stage history follows the nine stages reported during the Land Registry visit: opening, data entry, contract preparation, valuation, auditing, fee payment, transfer hearing, registration and archiving. Backward transitions and repeated stages are permitted and recorded with the responsible user and timestamps. Current stage is derived from the latest valid occurrence. Internal review status is not assumed to be an official registry status.
+\item For the proposed sale simulation, the transfer hearing is the ownership-change event according to the supplementary consultation; registration and deed issuance are retained separately. This assumption is not extended automatically to all transaction types. Corrections following a transfer must preserve the history of the original event.
+\item Transaction-level financial fields distinguish the declared price, fee basis, rate and fee. Parcel-level valuation fields preserve full-parcel and transferred-share assessments. For applicable single-parcel sales the reported fee basis is the greater of the declared price and the assessed share value. The reported 3\% example is configurable, not assumed to apply universally. Multi-parcel allocation and other fee rules require explicit generation policies. Missing or inapplicable values remain null.
+\item Powers of attorney connect principals and representatives; transaction-specific verification is recorded separately. The application must validate that both parties are associated with the relevant transaction and preserve verification history through audit records. Legal validity requires human review.
+\item User roles and permissions restrict access to records and operations. Each analytical result references its model version and transaction. An alert may originate a review case, and each case may receive multiple review entries. Review outcomes do not automatically become confirmed fraud labels.
+\end{itemize}
+
+\subsection{Implementation Extensions and Constraints}
+The 23-entity ERD is the baseline logical design. Two additional relationship structures are proposed for implementation; they are not yet included in the baseline ERD figures.
+
+\begin{itemize}
+\item \textbf{Transaction\_Share\_Allocations:} records the party, parcel and exact fraction transferred or received in a transaction. Its proposed fields are allocation ID (PK), transaction ID, transaction-property ID and transaction-party ID (FKs), direction, share numerator and denominator, and recording timestamp. Composite constraints must ensure that the referenced participants and parcels belong to the same transaction. Outgoing and incoming fractions must balance per parcel for applicable ownership transfers. Allocation records are distinct from historical ownership balances.
+\item \textbf{Transaction\_Links:} records relationships between transactions, including mortgage releases and their original mortgage registrations. Its proposed fields are link ID (PK), source transaction ID and related transaction ID (FKs), relation type and recording timestamp. A release must reference an applicable mortgage, and the released scope must be validated against the original obligation. Mortgage and release events do not automatically change ownership shares.
+\end{itemize}
+These extensions require corresponding ERD and class-diagram revisions before the physical schema is finalised. The first implementation should test a single-parcel sale, a multi-party transfer, a parcel split, and a mortgage-release sequence.
+
+\begin{figure}[H]
+\centering
+\fbox{\begin{minipage}{0.92\textwidth}\centering\small
+\textbf{ERD extension: transaction-level share allocation}\\[3pt]
+Transaction\_Properties (1) $\longrightarrow$ (0..*) Transaction\_Share\_Allocations\\
+Transaction\_Parties (1) $\longrightarrow$ (0..*) Transaction\_Share\_Allocations\\[3pt]
+\textbf{ERD extension: linked transactions}\\[3pt]
+Transactions (1) $\longrightarrow$ (0..*) Transaction\_Links (source FK)\\
+Transactions (1) $\longrightarrow$ (0..*) Transaction\_Links (related FK)\\[3pt]
+Both allocation foreign keys must resolve within the same transaction. Each link has exactly one source and one related transaction.
+\end{minipage}}
+\caption{Supplementary logical ERD relationships for share allocations and transaction links.}
+\label{fig:erd_extensions}
+\end{figure}
+
+\subsection{Historical Integrity and Analytical Access}
+Effective dates describe when a fact applies, while recording timestamps describe when it becomes available to the system. Historical feature construction must respect both dates. Transaction and stage corrections, authorization verification changes, and other updates must be traceable through the audit log; the implementation will define append-only event or version records for any mutable attributes needed in point-in-time analysis. Synthetic anomaly labels will be maintained separately in experimental files and will not form part of model inputs or operational ownership records.
+
+Sensitive identifiers will be protected by role-based access and will not be used as direct model features. Generated experimental records will use fictional identifiers. Database constraints, indexes, transactional updates and access restrictions will be implemented and tested before the schema is considered final.
+
+\section{Class Diagram}
+\label{sec:class_diagram}
+
+The three class views separate persistent domain information from services. Associations and multiplicities implement the relationships and constraints of Section~\ref{sec:database_design}; optional foreign keys permit absent information rather than invented values.
+
+\subsection{Land and Ownership Management}
+
+Property, PropertyVersion and CadastralIdentifier maintain stable identity and historical changes. Party and OwnershipRecord represent rights and fractional interests. TransactionProperty and TransactionParty support multi-parcel and multi-party events; PropertyLineage records source and resulting parcels. Authority represents the responsible office.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{class_domain.png}
+    \caption{Proposed land and ownership management class diagram}
+    \label{fig:class_domain}
+\end{figure}
+
+\subsection{Transaction Workflow and Administration}
+
+StageOccurrence preserves every workflow event, including returns. Authorization and TransactionAuthorization separate representation from transaction-specific verification. User, Role, Permission and AuditLog support restricted access and traceable changes. TransactionService, OwnershipService, AuthorizationService and AccessService enforce the domain rules. Sale transfer-hearing interpretation remains a simulation assumption.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{class_workflow.png}
+    \caption{Proposed transaction workflow and administration class diagram}
+    \label{fig:class_workflow}
+\end{figure}
+
+\subsection{Artificial Intelligence and Investigation}
+
+AIModel, AnomalyResult, Alert, InvestigationCase and CaseReview distinguish model output from human review. FeatureService and AnomalyService build point-in-time features and scores; AlertService, ReviewService and ReportService support prioritisation, review and reporting.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{class_analytics.png}
+    \caption{Proposed artificial intelligence and investigation class diagram}
+    \label{fig:class_analytics}
+\end{figure}
+
+\subsection{Class Relationships and Implementation Extensions}
+
+Associations represent object relationships; dependencies represent service use. Multiplicities distinguish exactly one, optional one, and zero or more instances. Public operations (+) and private attributes (-) identify the intended interface and encapsulation. The baseline class views are complemented by proposed \texttt{TransactionShareAllocation} and \texttt{TransactionLink} objects. OwnershipService validates per-parcel allocations; TransactionService validates linked mortgage/release scope. These extensions require integration into the final implementation diagrams.
+
+\begin{figure}[H]
+\centering
+\fbox{\begin{minipage}{0.9\textwidth}\small\centering
+\textbf{TransactionService}\\
+$\downarrow$ uses\\[4pt]
+\begin{tabular}{|l|l|}\hline
+\textbf{ShareAllocation} & \textbf{TransactionLink}\\\hline
+allocationId; partyRef; parcelRef & linkId; sourceRef; relatedRef\\
+numerator; denominator; direction & relationType; recordedAt\\\hline
+validateFraction() & validateMortgageReference()\\\hline
+\end{tabular}\\[4pt]
+OwnershipService validates per-parcel balance; TransactionService validates linked transaction scope.
+\end{minipage}}
+\caption{Supplementary class responsibilities for share allocation and transaction links.}
+\label{fig:class_extensions}
+\end{figure}
+
+\section{Sequence Diagrams}
+\label{sec:sequence_diagrams}
+
+\subsection{User Authentication Sequence Diagram}
+
+The client submits credentials; the backend validates the account and permissions and creates an authenticated session or returns an error.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.98\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{sequence_login.png}
+    \caption{User authentication sequence diagram}
+    \label{fig:sequence_login}
+\end{figure}
+
+\subsection{Transaction Management Sequence Diagram}
+
+Authorised changes undergo type-specific and ownership validation before persistence and audit logging; failures do not alter records.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.98\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{sequence_transaction.png}
+    \caption{Transaction management sequence diagram}
+    \label{fig:sequence_transaction}
+\end{figure}
+
+\subsection{AI Anomaly Detection Sequence Diagram}
+
+The analytical service retrieves eligible records, applies fitted preprocessing and scoring, stores model-versioned results and supporting indicators, and routes alerts to authorised review.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.98\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{sequence_ai.png}
+    \caption{AI anomaly detection sequence diagram}
+    \label{fig:sequence_ai}
+\end{figure}
+
+\section{Activity Diagrams}
+\label{sec:activity_diagrams}
+
+\subsection{User Activity Diagram}
+
+Authentication and role checks determine available operations. Users access permitted records, alerts, cases, reports or administrative tools and can end the session.
+
+\begin{figure}[H]
+    \centering
+
+    \IfFileExists{images/activity_user.png}{
+        \includegraphics[
+            width=0.95\textwidth,
+            height=0.78\textheight,
+            keepaspectratio
+        ]{images/activity_user.png}
+    }{
+        \fbox{
+            \parbox[c][5cm][c]{0.85\textwidth}{
+                \centering
+                User Activity Diagram
+            }
+        }
+    }
+
+    \caption{Proposed user activity diagram of ARDI}
+    \label{fig:activity_user}
+\end{figure}
+
+\subsection{AI Anomaly Detection Activity Diagram}
+
+Validation precedes feature construction and model scoring. Invalid records are handled separately from valid unusual patterns. Scores meeting the selected threshold generate review items; human decisions remain separate.
+
+\begin{figure}[H]
+    \centering
+
+    \IfFileExists{images/activity_ai.png}{
+        \includegraphics[
+            width=0.95\textwidth,
+            height=0.78\textheight,
+            keepaspectratio
+        ]{images/activity_ai.png}
+    }{
+        \fbox{
+            \parbox[c][5cm][c]{0.85\textwidth}{
+                \centering
+                AI Anomaly Detection Activity Diagram
+            }
+        }
+    }
+
+    \caption{Proposed AI anomaly detection activity diagram}
+    \label{fig:activity_ai}
+\end{figure}
+
+\section{Deployment Diagram}
+\label{sec:deployment_diagram}
+
+The proposed deployment separates the browser, application server (authenticated API and business rules), Python AI component (preprocessing and model inference), and relational database server. Model artefacts and records require restricted storage; HTTPS, authorisation, audit logging and backup/restore testing are deployment requirements, not claims of achieved service levels.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=0.98\textwidth,
+        height=0.75\textheight,
+        keepaspectratio
+    ]{deployment_diagram.png}
+    \caption{Proposed deployment diagram of ARDI}
+    \label{fig:deployment_diagram}
+\end{figure}
+
+\section{Dataset Description and Collection}
+\label{sec:dataset_description}
+
+The proposed relational dataset covers land parcels and associated transactions in Tulkarm (Areas A and B). Buildings and Area C are excluded. Field knowledge informs the structure; no representative transaction-level export is available.
+
+\subsection{Research and Field Data Collection}
+The field research was exploratory and qualitative. It comprised one
+on-site visit and professional consultations with four practitioners in
+total, selected through accessibility and relevant professional expertise.
+The consultations inform the proposed design rather than constitute a
+representative sample or official institutional statements.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|L{4.2cm}|L{2.8cm}|L{6.1cm}|}
+\caption{Completed field visit and professional consultations}
+\label{tab:field_consultations}\\\hline
+\rowcolor{ArdiGreen}
+\textcolor{white}{\textbf{Professional role}} &
+\textcolor{white}{\textbf{Date}} &
+\textcolor{white}{\textbf{Collection method}} \\\hline
+\endfirsthead
+\hline
+\rowcolor{ArdiGreen}
+\textcolor{white}{\textbf{Professional role}} &
+\textcolor{white}{\textbf{Date}} &
+\textcolor{white}{\textbf{Collection method}} \\\hline
+\endhead
+\rowcolor{ArdiVeryLightGreen}
+Director, Tulkarm Land Registry & 2 November 2026 & On-site field visit \\\hline
+Notary public & November 2026 & Repeated informal professional consultations; exact dates not recorded \\\hline
+\rowcolor{ArdiVeryLightGreen}
+Assistant legal adviser, Palestinian Land Authority & 26 November 2026 & Face-to-face professional consultation \\\hline
+Assistant legal adviser, Ministry of Awqaf & 26 November 2026 & Face-to-face professional consultation \\\hline
+\end{longtable}
+}
+
+The notary consultations did not involve a court visit. The two legal
+adviser consultations were not institutional site visits. A sample
+immovable property register was also examined to understand cadastral
+and ownership fields. Personal details from that sample are not reproduced.
+A telephone consultation with the Director of Land Settlement in the
+northern West Bank remains planned and is excluded from completed evidence.
+
+\subsubsection{Consultation Questions and Extracted Information}
+
+Table~\ref{tab:field_questions} presents the 15 original Arabic
+questions supplied by the project team, translated into English,
+and summarises the corresponding reported answers from the
+supplementary legal consultations of 26 November 2026. The answers
+are not verbatim transcripts and are reported collectively because
+respondent-specific attribution was not supplied. Unanswered parts
+are identified explicitly. Design implications are the team's
+interpretations rather than statements by the consulted professionals.
+
+{\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|C{0.65cm}|L{4.0cm}|L{5.4cm}|L{2.9cm}|}
+\caption{Original consultation questions, reported answers and design implications}
+\label{tab:field_questions}\\\hline
+\rowcolor{ArdiGreen}
+\textcolor{white}{\textbf{No.}} &
+\textcolor{white}{\textbf{Consultation question}} &
+\textcolor{white}{\textbf{Reported answer}} &
+\textcolor{white}{\textbf{Design implication}} \\\hline
+\endfirsthead
+\hline
+\rowcolor{ArdiGreen}
+\textcolor{white}{\textbf{No.}} &
+\textcolor{white}{\textbf{Consultation question}} &
+\textcolor{white}{\textbf{Reported answer}} &
+\textcolor{white}{\textbf{Design implication}} \\\hline
+\endhead
+\rowcolor{ArdiLightGreen}\multicolumn{4}{|l|}{\textbf{Land and Ownership}} \\\hline
+\rowcolor{ArdiVeryLightGreen}
+1 & Does the title deed (Qushan) have an identifier other than the basin and parcel numbers? Does it change when ownership changes? & The response describes the basin and parcel numbers as the identifying details, with no separate deed identifier. Whether a deed reference changes on transfer was not explicitly answered. & Separate parcel identity from ownership events. \\\hline
+2 & Is the number of ownership shares fixed for all land parcels or does it vary? Can you give an example of how shares appear on a deed? & Shares vary between parcels. A sole owner may hold the whole property; three owners may each hold 1/3, or two owners may hold 2/3 and 1/3. & Support fractional shares and ownership consistency. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+3 & What information is recorded about an owner besides name and identity number? What is recorded if the owner is a company or institution? & Individual records contain name, identity number and ownership share. A company is recorded under its registered name. Further institutional fields were not specified. & Distinguish party types; restrict access to identifiers. \\\hline
+4 & What is the difference between unregistered land and land under settlement? & Land entering settlement is initially unregistered. Provisional basin and parcel numbers may be assigned during settlement, followed by final numbers upon registration. & Represent settlement status and identifier history. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+5 & What is the difference between subdivision and partition? Do resulting parcels receive new numbers, and is the old parcel record retained? & Subdivision (ifraz) concerns one property; partition (taqsim) may involve several properties. A resulting parcel may retain its number while another receives a new parcel number within the same basin. Retention of the old record was not explicitly answered. & Model parcel lineage as a design requirement, not a confirmed registry field. \\\hline
+\rowcolor{ArdiLightGreen}\multicolumn{4}{|l|}{\textbf{Prices and Transactions}} \\\hline
+6 & When there is no right of pre-emption, is the original price, assessed price, both, or neither recorded? & The response refers to the pricing procedure in Question 7, with or without pre-emption. & Keep pre-emption and price fields distinct. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+7 & Does the original price mean the sale price agreed by buyer and seller? Is assessment performed for the whole parcel or the share being sold? & The declared sale price is recorded. The whole parcel is assessed and the transferred share valued proportionally. For example, a half share of a parcel assessed at 100,000 has an assessed value of 50,000. If the declared price is 20,000, the reported fee example uses 3\% of 50,000; if it is 70,000, it uses 3\% of 70,000. This is a reported example, not a verified universal tariff. & Separate declared price, whole-parcel assessment, share assessment and configurable fees. \\\hline
+8 & Which currency is used to record land prices: dinar, shekel, or another currency? & The reported currency is the dinar. & Store currency explicitly. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+9 & What transaction statuses are recorded in the system, such as in progress, completed, rejected, suspended or cancelled? & Explicit in-progress, rejected and completed labels were not reported; notes may be recorded. Suspended and cancelled labels were not specifically addressed. & Derive internal operational indicators without asserting official status fields. \\\hline
+10 & Do all transaction types follow the same stages? Can a transaction return to an earlier stage when documents are missing? & The consultation described opening, assessment, contract preparation, auditing, fee payment, transfer hearing, registration and deed issuance. Deficiencies may cause a return to an earlier stage even late in processing. Whether all types follow identical stages was not established. & Preserve stage history and backward transitions; retain the separate nine-stage Tulkarm reference workflow. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+11 & Are the names of employees who worked on or modified a transaction recorded? & Each employee has an individual account, and the employee name and number are recorded for the stage performed. Modification-specific logging was not separately described. & Record stage responsibility and provide restricted audit history. \\\hline
+12 & At which stage does land ownership officially transfer: at registration or before it? & For a sale, the response places effective transfer at the transfer hearing, where the parties declare the sale before the local director, followed by registration and deed issuance. This is a reported interpretation, not an independently verified universal legal rule. & Use the transfer-hearing assumption in sale simulation and preserve distinct event dates. \\\hline
+\rowcolor{ArdiLightGreen}\multicolumn{4}{|l|}{\textbf{Monitoring and Analysis}} \\\hline
+\rowcolor{ArdiVeryLightGreen}
+13 & What circumstances most often cause an employee to suspect a transaction and examine it more closely? & When a representative acts instead of the buyer or seller, the power of attorney receives particular scrutiny for validity and currency. Representation alone does not establish wrongdoing. & Support authorization verification and human review. \\\hline
+14 & Is there a usual duration for completing a sale transaction? Approximately how many days does it take? & No fixed duration was reported. One week to ten days was an illustrative estimate, depending on missing documents, preparation time and staff availability. & Do not treat the estimate as an official threshold or measured distribution. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+15 & Approximately which transaction types are most common in Tulkarm: sale, inheritance, subdivision, gift or others? & Sale was reported as the most common type. No counts or measured frequencies were supplied. & Use as qualitative context, not an empirical market distribution. \\\hline
+\end{longtable}
+}
+
+The original questionnaire also requested a blank or anonymised
+sample title deed or sale transaction document, if available, and
+allowed respondents to omit questions they were uncertain about.
+The request itself does not establish that a sample sale document
+was received. The separate register sample noted above is not
+reproduced with identifiable details.
+
+\subsubsection{Privacy and Evidence Limitations}
+
+The report identifies participants only by professional role and
+institutional affiliation where relevant. Names, personal identifiers,
+contact information and identifiable transaction details are omitted.
+The consultations were obtained through accessible professional contacts;
+this convenience-based selection limits generalisability. The findings
+are qualitative design inputs, not verified legal opinions, official
+institutional endorsements or statistical measurements of the land market.
+The original questions are available in Arabic and translated above;
+verbatim answers and respondent-specific attribution are not available.
+No additional responses are inferred for unanswered parts.
+
+The examined records and field discussions additionally indicate that one cadastral basin may contain multiple parcels; basin names, legal classifications and land-use zoning may be recorded. Cash payment of administrative fees was reported, not necessarily cash payment between the parties. These qualitative findings guide the proposed schema and simulation, subject to the extractability assessment in Section~\ref{sec:data_preprocessing}. Experimental records use fictional identifiers.
+
+\subsection{Land Registration Workflow}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{0.8cm}|
+L{4.0cm}|
+L{8.7cm}|
+}
+
+\caption{Preliminary land registration workflow}
+\label{tab:registration_workflow}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{No.}} &
+\textcolor{white}{\textbf{Stage}} &
+\textcolor{white}{\textbf{Description}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{No.}} &
+\textcolor{white}{\textbf{Stage}} &
+\textcolor{white}{\textbf{Description}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+1 & Transaction Opening &
+Initiating a new transaction and creating
+its initial administrative record.
+
+\\ \hline
+
+2 & Data Entry &
+Recording the relevant land, party,
+ownership, and transaction information.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+3 & Contract Preparation &
+Preparing the required contractual
+documentation according to the
+transaction type.
+
+\\ \hline
+
+4 & Property Valuation &
+Determining the relevant estimated
+land value where applicable.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+5 & Transaction Auditing &
+Reviewing transaction information,
+supporting documents, and applicable
+administrative requirements.
+
+\\ \hline
+
+6 & Fee Payment &
+Processing the applicable administrative
+and registration fees.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+7 & Transfer Hearing &
+Recording the parties' declarations and the transfer decision
+in the proposed sale workflow.
+
+\\ \hline
+
+8 & Transaction Registration &
+Recording the transaction according
+to the applicable registration
+procedures.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+9 & Transaction Archiving &
+Preserving the completed transaction
+record and associated documentation.
+
+\\ \hline
+
+\end{longtable}
+}
+
+The Tulkarm nine-stage sequence is the reference workflow. The supplementary consultation described a different ordering and deed issuance as its last stage. Stage applicability may vary by transaction type; returns and repeated occurrences are recorded rather than overwritten. Opening, transfer hearing, registration, archiving and deed issuance are distinct events. For simulated sales, ownership changes at the transfer hearing, reflecting the reported interpretation rather than an independently verified general legal rule. Internal workflow indicators are derived from events, not assumed to be official status labels. Delays can be legitimate.
+
+\subsection{Dataset Description}
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{3.5cm}|X|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Data Category}} &
+\textcolor{white}{\textbf{Description}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Land Parcels &
+Geographical, cadastral, classification,
+area, valuation, and registration
+information associated with land parcels.
+
+\\ \hline
+
+Parties &
+Information representing individuals,
+companies, institutions, and other
+entities associated with land ownership
+and transactions.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Transactions &
+Historical and current land transaction
+records, including transaction types,
+dates, statuses, and available
+financial information.
+
+\\ \hline
+
+Ownership History &
+Historical and current ownership
+relationships, ownership shares, and
+ownership changes over time.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Registration Authorities &
+Information representing the responsible
+authorities and registration offices.
+
+\\ \hline
+
+Transaction Relationships &
+Associations between transactions,
+involved parties, and affected
+land parcels.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Transaction Stage History &
+Historical stage occurrences, responsible employees, timestamps,
+notes and administrative transitions.
+
+\\ \hline
+
+Cadastral and Parcel History &
+Provisional and final identifiers, historical parcel attributes,
+and relationships between original and resulting parcels.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Legal Authorizations &
+Principal and representative relationships, authorization details,
+verification and links to transactions.
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Main categories of the proposed dataset}
+\label{tab:dataset_categories}
+
+\end{table}
+
+The proposed land classifications include Miri, Mulk, Waqf and Matruka; undivided ownership is distinct from legal classification. Zoning (residential, commercial, industrial, agricultural), classification and coordinates remain optional or unverified where appropriate. Cadastral identifiers may change from provisional to final; internal parcel identity and version history preserve continuity. A printed Qushan form number is not assumed to be a permanent parcel identifier.
+
+\subsubsection{Transaction Types}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{0.8cm}|
+L{4.0cm}|
+L{8.7cm}|
+}
+
+\caption{Preliminary land transaction types}
+\label{tab:transaction_types}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{No.}} &
+\textcolor{white}{\textbf{Transaction Type}} &
+\textcolor{white}{\textbf{General Description}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{No.}} &
+\textcolor{white}{\textbf{Transaction Type}} &
+\textcolor{white}{\textbf{General Description}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+1 & Sale &
+Transfer of land ownership or
+ownership shares through a sale.
+
+\\ \hline
+
+2 & Inheritance Transfer &
+Transfer of ownership rights
+through inheritance.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+3 & Subdivision &
+Physical separation of a single jointly owned parcel (Ifraz),
+according to the reported distinction.
+
+\\ \hline
+
+4 & Partition &
+Distribution of multiple jointly owned properties among partners
+(Taqsim), according to the reported distinction.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+5 & Consolidation &
+Combination of multiple land
+parcels where applicable.
+
+\\ \hline
+
+6 & Mortgage &
+Registration of a mortgage-related
+right or obligation.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+7 & Mortgage Release &
+Removal or release of a previously
+registered mortgage.
+
+\\ \hline
+
+8 & Objection Release &
+Removal of a registered objection
+according to the applicable procedure.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+9 & New Registration &
+Initial registration of a land
+parcel or ownership record.
+
+\\ \hline
+
+10 & Gift &
+Transfer of ownership through
+a gift transaction.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+11 & Muzara'a &
+An agricultural arrangement,
+subject to further clarification
+of its registration attributes.
+
+\\ \hline
+
+12 & Mugharasa &
+A planting-related land arrangement,
+subject to further clarification
+of its registration attributes.
+
+\\ \hline
+
+\end{longtable}
+}
+
+Types differ in participants, financial applicability and ownership effects. Multiple parcels/parties are supported; missing or inapplicable values remain null. Descriptions are design interpretations rather than formal legal definitions. Subdivision, partition and consolidation preserve parcel lineage as a design requirement, not a verified registry field.
+
+\subsubsection{Ownership Share Representation}
+
+Exact fractions $n_i/d_i$, $d_i>0$, preserve share precision and historical denominators. The denominator denotes share units, not necessarily the owner count. For parcel area $A_p$ and $N$ active owners, proportional area and complete, resolved ownership are defined by:
+
+\begin{equation}
+A_i = A_p \times \frac{n_i}{d_i}
+\label{eq:ownership_area}
+\end{equation}
+
+\begin{equation}
+\sum_{i=1}^{N} \frac{n_i}{d_i} = 1
+\label{eq:ownership_consistency}
+\end{equation}
+
+Proportional area is not a physically separate portion of jointly owned land. Unresolved ownership is explicitly represented; missing shares are not artificially balanced. Transfers may not exceed available shares and do not change ownership unless the transaction type warrants it.
+
+\subsubsection{Financial Information}
+
+The supplementary legal consultations indicated that
+sale records distinguish the declared sale price, the assessed value
+of the full parcel, the assessed value of the transferred share, and
+registration fees. The reported currency is the dinar (JOD is the
+proposed dataset currency code). The declared price is recorded for
+sales with or without pre-emption; it is not necessarily the verified
+amount actually exchanged.
+
+For a sale of a single parcel, let $V_p$ denote the full-parcel
+assessment and $S_t$ the transferred fraction. The assessed share
+value and reported fee basis are represented as:
+\begin{align}
+V_s &= V_p S_t, \label{eq:assessed_share_value}\\
+V_b &= \max(V_d,V_s), \label{eq:fee_basis}\\
+F &= rV_b, \label{eq:registration_fee}
+\end{align}
+where $V_d$ is the declared sale price and $r$ is the applicable fee
+rate. For example, a full-parcel assessment of 100,000 dinars and a
+half-share transfer yield an assessed share value of 50,000 dinars.
+If the declared price is 20,000 dinars, the reported 3\% example
+produces a fee of 1,500 dinars; if the declared price is 70,000 dinars,
+the fee is 2,100 dinars.
+
+The 3\% rate is a reported sale example, not an independently verified
+universal legal tariff. ARDI will keep the rate configurable and
+retain the valuation date, currency and applicable fee basis.
+Other transaction types, exemptions and multi-parcel sales require
+appropriate rules rather than automatic application of this example.
+Cash payment information concerns administrative fees, not necessarily
+the method of payment between the parties. Missing or inapplicable
+financial attributes will not be replaced with zero.
+
+\subsubsection{Legal Representation}
+
+Principals and representatives are distinct; the proposed authorization records retain reference, scope, issue/expiry, verification and notes where available. Transaction-specific verification is a human responsibility; valid representation alone is not an anomaly.
+
+\subsection{Synthetic Data Generation}
+
+A constraint-driven simulator generates artificial relational records rather than confidential personal data. The proposed targets are engineering choices and will be evaluated empirically.
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\setlength{\tabcolsep}{4pt}
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{4.5cm}|C{2.8cm}|X|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Data Entity}} &
+\textcolor{white}{\textbf{Target Size}} &
+\textcolor{white}{\textbf{Generation Approach}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Land Parcels &
+5,000 &
+Generated according to the
+proposed land attributes.
+
+\\ \hline
+
+Parties &
+2,000 &
+Generated fictional individuals
+and legal entities.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Transactions &
+10,000--15,000 &
+Generated chronological
+transaction records.
+
+\\ \hline
+
+Ownership History &
+Variable &
+Derived from initial ownership
+and subsequent ownership changes.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Transaction Relationships &
+Variable &
+Generated according to the
+involved parties and land parcels.
+
+\\ \hline
+
+Transaction Stage History &
+Variable &
+Generated according to applicable
+administrative workflows.
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Proposed synthetic dataset generation targets}
+\label{tab:proposed_dataset_size}
+
+\end{table}
+
+\subsubsection{Rationale for Dataset Size and Generation Assumptions}
+
+The target of 5,000 parcels provides a manageable pool of distinct cadastral records for varying land areas, locations, registration states and ownership histories. The target of 2,000 fictional parties permits recurring participation and shared ownership without requiring a separate party for every transaction. These are engineering choices for a relational experiment, not estimates of the population or statistically calculated sample sizes. The planned 10,000--15,000 transactions provide chronological observations for historical features and separate training, validation and test periods. Their adequacy will be assessed empirically rather than assumed.
+
+As a local scale reference, the Palestinian Land Authority's 2021 annual report lists 3,562 opened and 3,338 completed transactions for the Tulkarm registration office \cite{pla2021annual}. Using only the opened count as a constant illustrative annual rate yields 10,686 over three years and 14,248 over four years. This supports the order of magnitude of the proposed target, not a forecast, an observed multi-year count, or an estimate specific to land parcels in Areas A and B. Opened and completed counts are not added together. No equivalent real transaction-level sample is available to the project.
+
+The published parcel-area categories of the Qushan platform \cite{qushanstatistics} offer an additional non-official reference for experimental area ranges. Its coverage and selection mechanism are not established as representative of the pilot population. The simulator will use these ranges for guidance rather than treating the platform's frequencies as official probabilities. Alternative category weights and within-category area distributions will be examined during sensitivity analysis.
+
+\begin{table}[H]
+\centering\small\singlespacing
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|L{2.5cm}|X|X|}\hline
+\rowcolor{ArdiGreen}
+\textcolor{white}{\textbf{Dimension}} & \textcolor{white}{\textbf{Evidence and constraints}} & \textcolor{white}{\textbf{Experimental distribution choices}} \\\hline
+\rowcolor{ArdiVeryLightGreen}
+Financial & Field-reported declared prices, proportional share assessments and configurable fee calculation. Qushan area ranges provide context. & Positive, bounded, potentially right-skewed area and valuation distributions; conditional price deviations. Parameters are assumed, not fitted to market records. \\\hline
+Temporal & Chronological transactions and ownership events; no measured inter-transaction distribution. & Variable transaction intervals and activity rates; alternative levels of clustering and recurrence. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+Geographical & Pilot scope and cadastral structure informed by field research. & Configurable locality and basin weights; location-dependent activity and valuation where simulated. No official local probability weights are asserted. \\\hline
+Ownership & Fractional shares, co-ownership and valid ownership transitions reported in consultations. & Discrete owner counts and rational share allocations constrained to the whole property; proportions are experimental. \\\hline
+\rowcolor{ArdiVeryLightGreen}
+Behavioural & Repeated participation and legal representation are possible; no measured party-frequency distribution. & Heterogeneous party activity and counterpart recurrence, including ordinary repeated interactions and valid representation. \\\hline
+Administrative & Field-reported stages, backward transitions and illustrative sale duration. & Stage-dependent positive durations and configurable return probabilities, including legitimate delays; no measured duration distribution is claimed. \\\hline
+\end{tabularx}
+\caption{Evidence basis and experimental assumptions for synthetic data generation}
+\label{tab:synthetic_evidence_assumptions}
+\end{table}
+
+The generator will document the selected distribution families, bounds, category probabilities, conditional dependencies and random seeds in a versioned configuration before experiments. Numerical values unsupported by field evidence or published statistics will be explicitly marked as simulation assumptions. The initial configuration will be checked on development data and then frozen for final evaluation. Alternative seeds, transaction volumes and distribution settings will be used to examine sensitivity; final test outcomes will not be used to select the preferred configuration.
+
+\subsubsection{Generation Methodology}
+
+Define domain scope and versioned distributions; generate fictional parcels and parties; assign valid initial fractions; simulate chronological transactions, cadastral history, ownership changes and transaction-specific valuations; generate workflow stages and backward transitions; inject labelled controlled scenarios; and validate records. Sales are qualitatively reported as the most frequent type, but numerical proportions remain assumptions. The seven-to-ten-day sale example is illustrative, not a fixed duration or anomaly threshold. Non-transfer transactions do not automatically change ownership. Keep seeds, configuration and generation order for reproducibility.
+
+\subsubsection{Synthetic Anomaly Scenarios}
+
+Controlled scenarios cover unusual financial deviations, short ownership duration and frequent transfers, atypical geographic or temporal concentrations, unusual share changes, high party activity and repeated interactions, and atypical administrative durations, stage returns or representative activity. Include legitimate price variation, valid representation and ordinary administrative returns, as well as unseen combinations of anomalies, to reduce circular evaluation. Labels are stored separately and identify generated scenarios, not fraud. Structurally invalid records are rejected or separately documented, not automatically considered valid anomalies.
+
+\subsection{Dataset Validation and Splitting}
+
+Check unique identifiers, foreign keys, duplicates, required/applicable fields, chronological order, valid land areas and geographical scope, positive exact fractions, complete share totals, available transfer shares, stage transitions and applicable financial calculations. Report actual counts, missingness, area/price distributions, type proportions, event durations and party frequencies against configured parameters and compatible external aggregates. Test reproducibility with fixed seeds and sensitivity to alternative assumptions. Split eligible observations chronologically using Section~\ref{sec:training_setup}; use only available history and training-fitted preprocessing.
+
+Logical validity and agreement with selected aggregate references do not demonstrate statistical representativeness. Synthetic performance measures recovery of controlled scenarios only. Real-world generalisation requires authorised, anonymised records and independent validation.
+
+\section{Data Preprocessing and Feature Engineering}
+\label{sec:data_preprocessing}
+
+\subsection{Data Cleaning}
+
+Validate the relational and transaction-specific constraints in Section~\ref{sec:dataset_description}. Repeated valid transactions are not duplicates. Distinguish missing, non-applicable and zero values; correct or exclude invalid records while preserving valid anomalies. Missing prices are not imputed as zero. Validation includes identifier uniqueness, share balances, chronology, applicable valuation/fee rules and geographical consistency.
+
+\subsection{Data Transformation}
+
+Join parcel, party, ownership, authorization and stage histories at the scoring checkpoint. Consider one-hot encoding for transaction type, legal classification, zoning, registration status, party type, location and workflow stage where supported; handle unseen categories without refitting. Numerical imputation and encoding are fitted only on training observations. LOF requires comparable numerical scales; standardisation uses training mean $\mu$ and standard deviation $\sigma$, with constant features handled separately. Robust scaling is a candidate for skewed data.
+
+\begin{equation}
+z = \frac{x-\mu}{\sigma}
+\label{eq:standardisation}
+\end{equation}
+
+Retain exact fractions, derive share ratio and percentage for analysis, and keep financial values separate by meaning, currency and applicability. Any future currency conversion must be documented; declared prices are not verified payment amounts.
+
+\begin{equation}
+S_i = \frac{n_i}{d_i}
+\label{eq:ownership_share_ratio}
+\end{equation}
+
+\begin{equation}
+P_i = S_i \times 100
+\label{eq:ownership_percentage}
+\end{equation}
+
+\subsection{Data Augmentation}
+Conventional image augmentation and supervised minority oversampling are not appropriate defaults for this relational, unsupervised transaction task. ARDI will instead generate independent, constraint-checked synthetic histories and controlled scenario variants as described in Section 3.9. Variants must preserve valid fractional shares, foreign keys and chronological ordering unless a deliberate data-quality error is separately labelled. No interpolation of identifiers or legal ownership records is permitted. Training-only variants, if tested, must remain in the training partition; validation and test scenarios are generated independently and remain untouched by model fitting. The primary experiment will compare the original simulation with independently regenerated scenarios rather than claim that augmentation necessarily improves performance.
+
+\subsection{Feature Engineering}
+
+All six dimensions are candidates, subject to data availability. For temporal features, let $t_{\mathrm{current}}$ and $t_{\mathrm{previous}}$ be eligible transaction dates; $t_{\mathrm{reference}}$ is the scoring checkpoint and $t_{\mathrm{acquisition}}$ the recorded ownership acquisition date.
+
+\begin{equation}
+\Delta t = t_{\mathrm{current}}
+- t_{\mathrm{previous}}
+\label{eq:transaction_interval}
+\end{equation}
+
+\begin{equation}
+D_o = t_{\mathrm{reference}}
+- t_{\mathrm{acquisition}}
+\label{eq:ownership_duration}
+\end{equation}
+
+Behavioural counts use strictly historical windows $W\in\{30,90,365\}$ days. For parcel $p$, $P_j$ denotes the parcels involved in earlier transaction $j$ at time $t_j$; count distinct transactions rather than duplicated join rows.
+
+\begin{equation}
+F_p(t,W) =
+\left|
+\left\{
+j : p \in P_j,\;
+t-W \leq t_j < t
+\right\}
+\right|
+\label{eq:parcel_transaction_frequency}
+\end{equation}
+
+Other behavioural candidates include party activity, distinct parcels, counterpart recurrence, representative/principal counts and transaction-type frequency. Valid repeated participation is not itself wrongdoing. Ownership candidates include active owner counts, fractional allocations and historical changes; $S_{\mathrm{before}}$ and $S_{\mathrm{after}}$ refer to eligible historical changes or proposed shares known at the checkpoint, not subsequent outcomes of the current transaction.
+
+\begin{equation}
+\Delta S =
+S_{\mathrm{after}} -
+S_{\mathrm{before}}
+\label{eq:ownership_share_change}
+\end{equation}
+
+Financial indicators are computed only when comparable and applicable: $V_t$ is the declared transaction value, $A_p$ parcel area, $S_t$ transferred fraction, $P_t$ comparable unit price, and $P_{\mathrm{ref}}>0$ a historical reference from eligible observations matched by location, transaction type, classification and zoning where available. Fees are not transaction prices. Require positive area and fraction; do not treat a proportional share as physically partitioned land.
+
+\begin{equation}
+P_{\mathrm{sqm}} =
+\frac{V_t}{A_p \times S_t}
+\label{eq:price_per_square_metre}
+\end{equation}
+
+\begin{equation}
+D_p =
+\frac{P_t-P_{\mathrm{ref}}}
+{P_{\mathrm{ref}}}
+\label{eq:relative_price_deviation}
+\end{equation}
+
+\begin{equation}
+D_v=\frac{V_d-V_s}{V_s},\qquad V_s>0.
+\label{eq:declared_assessment_deviation}
+\end{equation}
+
+Geographical context includes locality, basin, historical area activity and comparable local values; coordinate-based features require verified coordinates. Administrative features include observed stage durations, returns and current stage. For completed historical transactions:
+
+\begin{equation}
+D_t =
+t_{\mathrm{registration}}
+-
+t_{\mathrm{opening}}
+\label{eq:processing_duration}
+\end{equation}
+
+For the current transaction, elapsed time ends at the audit checkpoint, not a later registration or archiving date. Valid representation, routine returns and legitimate delays require context; unverified or expired authorizations require human administrative review, not automatic anomaly labels.
+
+\subsection{Proposed Analytical Feature Set}
+
+Table~\ref{tab:proposed_ai_features} presents candidate analytical variables
+and an evidence-based assessment of their extractability. The assessment
+uses the field visit, the examined register sample, and the consultation
+questions and reported answers documented in the field research section.
+It is a preliminary feasibility assessment, not a completed extraction
+from the operational registry. No representative transaction-level export,
+field dictionary, or historical event log has been obtained for testing.
+
+Three evidence categories are distinguished: a \emph{reported field} is
+an attribute described or observed during field research, without proof
+of universal coverage or machine-readable access; a \emph{derived feature}
+is a calculation conditional on the availability of its required source
+records; and an \emph{unverified field} is an optional or assumed input
+whose structured availability has not been established. Derived features
+with additional unverified prerequisites are explicitly marked conditional.
+The proposed database schema and synthetic generator are not evidence that
+the corresponding fields exist in an operational source system.
+
+The primary scoring checkpoint remains entry into Transaction Auditing
+(stage 5 of the Tulkarm reference workflow). Historical observations must
+be available before the checkpoint, and current transaction attributes
+must be known by that checkpoint. All six analytical dimensions are retained.
+
+{
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|L{2.7cm}|L{2.15cm}|L{4.0cm}|L{5.1cm}|}
+\caption{Candidate analytical features, evidence status and extraction requirements}
+\label{tab:proposed_ai_features}\\
+\hline
+\rowcolor{ArdiGreen}
+\textcolor{white}{\textbf{Feature}} &
+\textcolor{white}{\textbf{Evidence status}} &
+\textcolor{white}{\textbf{Source / extraction}} &
+\textcolor{white}{\textbf{Availability and limitations}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{ArdiGreen}
+\textcolor{white}{\textbf{Feature}} &
+\textcolor{white}{\textbf{Evidence status}} &
+\textcolor{white}{\textbf{Source / extraction}} &
+\textcolor{white}{\textbf{Availability and limitations}} \\ \hline
+\endhead
+\rowcolor{ArdiVeryLightGreen}
+Land Area & Reported field & Parcel area from cadastral record; standardise units. & Completeness and historical versions unverified. \\ \hline
+Land Classification & Unverified field & Legal category from parcel record. & Reported as possible; coverage and coding unverified. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Zoning Category & Unverified field & Land-use category from parcel or linked planning record. & Access, linkage and effective dates unverified. \\ \hline
+Registration State & Reported field & Settlement or registration state at checkpoint. & State history and coverage unverified. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Transaction Type & Reported field & Recorded transaction category. & Full code list and type-specific applicability unverified. \\ \hline
+Party Count & Derived & Count distinct parties linked to current transaction. & Requires complete party links and roles. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Parcel Count & Derived & Count distinct parcels linked to current transaction. & Requires complete parcel links. \\ \hline
+Previous Transaction Interval & Derived & Checkpoint date minus previous relevant event date. & Requires dated history and consistent event definitions. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Ownership Duration & Derived & Checkpoint minus prior acquisition date. & Requires dated ownership history; unknown if acquisition date absent. \\ \hline
+Parcel Transaction Frequency & Derived & Count previous parcel transactions within 30, 90 or 365 days. & Requires complete historical parcel links. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Party Transaction Frequency & Derived & Count previous transactions for each party in the window. & Requires stable internal party linkage. \\ \hline
+Repeated Party Interactions & Derived & Count previous interactions between relevant parties. & Requires complete role-aware party history. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Distinct Parcel Count & Derived & Count distinct historical parcels linked to a party. & Requires stable parcel and party identifiers. \\ \hline
+Transaction Type Frequency & Derived & Count previous transactions of specified type in window. & Requires consistent type coding and historical coverage. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Active Owner Count & Derived & Count owners active immediately before checkpoint. & Requires effective-dated ownership records. \\ \hline
+Transferred Share & Reported field & Proposed transferred fraction documented before scoring. & Requires applicable contract/share data; actual availability at checkpoint unverified. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Ownership Share Change & Derived, conditional & Compare before and after shares for a historical completed transfer. & Current realised change excluded from pre-transfer scoring; proposed change requires separate verified contract information. \\ \hline
+Historical Ownership Changes & Derived & Count prior ownership changes for parcel. & Requires effective-dated transfer history. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Ownership Share Distribution & Derived & Summarise active owners and their fractional shares. & Requires complete ownership snapshot at checkpoint. \\ \hline
+Price per Square Metre & Derived & Declared comparable value divided by area times transferred fraction. & Requires positive denominator and applicable monetary transaction. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Relative Price Deviation & Derived, conditional & Compare current proportional price to historical comparable prices. & Requires sufficient comparable earlier records; reference method is experimental. \\ \hline
+Declared Price Deviation & Derived & Compare declared price to assessed value of same share. & Both values must exist by checkpoint; assessment must be positive. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Geographical Context & Reported field & Governorate, locality and cadastral basin. & Historical linkage and boundary versions unverified. \\ \hline
+Local Transaction Frequency & Derived & Count prior transactions in locality within window. & Requires locality links and historical coverage. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Basin Transaction Frequency & Derived & Count prior transactions in basin within window. & Requires stable or historically mapped basin identifiers. \\ \hline
+Coordinates / Spatial Features & Unverified field & Coordinates or derived distances from linked spatial records. & Not confirmed for all parcels; optional, not required for cadastral analysis. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Processing Duration & Derived & Elapsed time from opening to audit checkpoint for current transaction. & Final registration and archiving dates excluded for current transaction. \\ \hline
+Stage Duration & Derived & Elapsed time between recorded stage events available by checkpoint. & Timestamp granularity and completeness unverified; no future end time. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Stage Transition Count & Derived & Count observed stage transitions by checkpoint. & Requires event history rather than latest stage alone. \\ \hline
+Transaction Status & Derived & Current stage or internally derived operational status. & Official pending/rejected/completed fields not established; current stage may be constant at audit. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Stage Return Count & Derived & Count backward transitions already recorded by checkpoint. & Requires ordered stage occurrences. \\ \hline
+Representative Presence & Reported field & Recorded representative or authorization link. & Structured availability and linkage before checkpoint unverified. \\ \hline
+\rowcolor{ArdiVeryLightGreen}
+Representative Activity & Derived, conditional & Count past representation events and distinct principals. & Requires stable representative links and historical authorization records. \\ \hline
+Authorization Verification & Unverified field & Recorded validity or verification information as of checkpoint. & Structured verification status and scope not confirmed; administrative review only. \\ \hline
+\end{longtable}
+}
+
+\subsubsection{Operational Extractability Verification Plan}
+
+Before operational deployment, an authorised, anonymised sample export
+and a source field dictionary will be requested. The team will map each
+candidate to its actual source fields and relationships, verify units,
+transaction-type applicability, timestamp definitions and availability at
+the scoring checkpoint, and test joins and calculations against manually
+reviewed sample records. Coverage, missingness, duplicate records,
+identifier continuity and historical observation-window completeness will
+be assessed by transaction type. Incomplete historical coverage must not
+be interpreted as zero previous activity.
+
+Unavailable values will be distinguished from zero and from non-applicable
+values. Features with unverified prerequisites may be explored in a
+separately identified synthetic experiment, but will not be claimed as
+operationally extractable. The final feature set will be selected after
+experimental evaluation and, for real use, independent source verification.
+Direct personal identifiers will be used only for authorised internal
+linkage where necessary, not as model inputs. The proposed synthetic
+experiment does not establish real-world field availability or detection
+accuracy.
+
+\subsection{Feature Selection}
+
+Select candidates using availability, applicability, variability, redundancy/correlation, computational cost and interpretability. Exclude raw IDs and sensitive identity attributes from the model; identifiers may be used only for authorised joins and historical counts. Compare feature families through validation-based selection and planned ablation.
+
+\subsection{Data Leakage Prevention}
+
+The primary scoring checkpoint is first eligible entry into Transaction Auditing (stage 5). Retain one observation per transaction. Use both effective and recording times to exclude future data, including later ownership transfers, final registration, archiving and post-checkpoint verification. Split chronologically before fitting transformations; apply training-fitted components unchanged to validation/test. Exclude scenario labels and generator-specific markers. Validation informs model and threshold choices; the test set remains held out. Later operational rescoring is separate and must not create duplicated observations across partitions.
+
+\subsection{Preprocessing Output}
+
+The output is a transaction-level numerical feature matrix with separately retained identifiers, fitted transformations and synthetic labels for evaluation only.
+
+\section{Model Architecture}
+\label{sec:model_architecture}
+
+The proposed architecture compares global isolation, local density and explicit contextual rules on the same eligible observations. Neither model is assumed superior before experiments.
+
+\subsection{Proposed AI Architecture}
+
+\begin{table}[H]
+\centering\small
+\caption{Summary of proposed analytical model architecture}
+\begin{tabularx}{\textwidth}{|p{2.5cm}|X|X|X|}\hline
+\rowcolor{ArdiGreen}\textcolor{white}{\textbf{Component}} & \textcolor{white}{\textbf{Input}} & \textcolor{white}{\textbf{Mechanism}} & \textcolor{white}{\textbf{Output}}\\\hline
+Isolation Forest & Transformed transaction feature vector & Random partition trees & Anomaly ranking score \\\hline
+Novelty-mode LOF & Scaled transaction feature vector & Local reachability density comparison & Anomaly ranking score \\\hline
+Rule baseline & Eligible contextual indicators & Explicit conditions and thresholds & Rule score and reasons \\\hline
+Review layer & Scores and supporting records & Validation-selected thresholds & Prioritised alerts \\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Isolation Forest}
+
+Isolation Forest isolates observations by recursive random feature selection and split values; shorter average path lengths indicate greater unusualness \cite{liu2008}. For subsample size $\psi$, $E[h(x)]$ is the mean path length, and $H_k=\sum_{i=1}^{k}1/i$ is the harmonic number.
+
+\begin{equation}
+s(x,\psi) =
+2^{-\frac{E[h(x)]}{c(\psi)}}
+\label{eq:isolation_forest_score}
+\end{equation}
+
+\begin{equation}
+c(\psi) =
+2H_{\psi-1}
+-
+\frac{2(\psi-1)}{\psi}
+\label{eq:isolation_normalisation}
+\end{equation}
+
+The anomaly-oriented score will be obtained by negating the scikit-learn \texttt{score\_samples} output so that larger values mean greater unusualness; the actual estimator configuration and seeds are specified in Section~\ref{sec:training_setup}. It provides a candidate global baseline for all six dimensions.
+
+\subsection{Local Outlier Factor}
+
+LOF compares local reachability densities \cite{breunig2000}. For observation $p$, $N_k(p)$ denotes its neighbours, $d(p,o)$ the distance to neighbour $o$, and $k\text{-}\mathrm{distance}(o)$ the neighbour's $k$-distance.
+
+\begin{equation}
+\mathrm{reach\text{-}dist}_k(p,o)
+=
+\max
+\left\{
+k\text{-}\mathrm{distance}(o),
+d(p,o)
+\right\}
+\label{eq:lof_reachability}
+\end{equation}
+
+\begin{equation}
+\mathrm{lrd}_k(p)
+=
+\left(
+\frac{
+\sum_{o \in N_k(p)}
+\mathrm{reach\text{-}dist}_k(p,o)
+}{
+|N_k(p)|
+}
+\right)^{-1}
+\label{eq:lof_density}
+\end{equation}
+
+\begin{equation}
+\mathrm{LOF}_k(p)
+=
+\frac{1}{|N_k(p)|}
+\sum_{o \in N_k(p)}
+\frac{
+\mathrm{lrd}_k(o)
+}{
+\mathrm{lrd}_k(p)
+}
+\label{eq:lof_score}
+\end{equation}
+
+A value near one indicates comparable local density; higher values indicate greater isolation. Use novelty mode for unseen validation/test records, negating \texttt{score\_samples} for the same orientation, with training-fitted scaling and neighbourhood size selected on validation \cite{sklearnoutlier}. No fitting on test records.
+
+\subsection{Rule-Based Anomaly Detection}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{3.8cm}|
+L{5.2cm}|
+L{4.6cm}|
+}
+
+\caption{Proposed rule-based anomaly indicators}
+\label{tab:proposed_detection_rules}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Rule}} &
+\textcolor{white}{\textbf{Description}} &
+\textcolor{white}{\textbf{Required Information}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Rule}} &
+\textcolor{white}{\textbf{Description}} &
+\textcolor{white}{\textbf{Required Information}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+Frequent Ownership Transfers &
+Identifies unusually frequent
+ownership transfers within a
+defined historical period. &
+Transaction dates and
+ownership history.
+
+\\ \hline
+
+Short Ownership Duration &
+Identifies relatively short
+periods between ownership
+acquisition and transfer. &
+Ownership acquisition and
+transfer dates.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Unusual Party Activity &
+Identifies unusually high
+transaction activity associated
+with a party. &
+Party relationships and
+transaction history.
+
+\\ \hline
+
+Repeated Party Interactions &
+Identifies unusually frequent
+transactions involving the
+same parties. &
+Historical transaction
+party relationships.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Financial Deviation &
+Identifies significant deviations
+from suitable comparable
+financial values. &
+Reliable and comparable
+financial information.
+
+\\ \hline
+
+Unusual Share Transfers &
+Identifies unusual patterns
+of valid partial ownership
+transfers. &
+Ownership shares and
+historical ownership changes.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Geographical Concentration &
+Identifies unusual concentrations
+of transaction activity within
+a defined area and period. &
+Geographical and historical
+transaction information.
+
+\\ \hline
+
+Unusual Processing Duration &
+Identifies atypical durations or repeated stage returns relative
+to comparable workflows. &
+Transaction stage dates and processing history.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Representative Activity &
+Identifies unusual historical representation patterns, not the
+presence of a valid authorization alone. &
+Representative roles and authorization history.
+
+\\ \hline
+
+\end{longtable}
+}
+
+The baseline uses thresholds learned from training reference summaries and selected on validation. Let $A(x)$ be applicable rules and $w_i\geq0$ their weights.
+
+\begin{equation}
+r_i(x)=
+\begin{cases}
+1, & \text{if the rule is triggered},\\
+0, & \text{otherwise}.
+\end{cases}
+\label{eq:rule_output}
+\end{equation}
+
+\begin{equation}
+S_R(x)=
+\frac{
+\sum_{i \in A(x)} w_i r_i(x)
+}{
+\sum_{i \in A(x)} w_i
+}
+\label{eq:rule_based_score}
+\end{equation}
+
+Begin with equal weights. Rules lacking required information are inapplicable, not automatically triggered; no positive applicable weight means no score. Thresholds and alternative weights are experimental, not legal indicators.
+
+\subsection{Comparison of Proposed Approaches}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{2.8cm}|
+L{3.6cm}|
+L{3.6cm}|
+L{3.6cm}|
+}
+
+\caption{Conceptual comparison of proposed anomaly detection approaches}
+\label{tab:proposed_model_comparison}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Criterion}} &
+\textcolor{white}{\textbf{Isolation Forest}} &
+\textcolor{white}{\textbf{Local Outlier Factor}} &
+\textcolor{white}{\textbf{Rule-Based Detection}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Criterion}} &
+\textcolor{white}{\textbf{Isolation Forest}} &
+\textcolor{white}{\textbf{Local Outlier Factor}} &
+\textcolor{white}{\textbf{Rule-Based Detection}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+Approach &
+Isolation-based machine
+learning. &
+Local density-based
+machine learning. &
+Explicit analytical
+conditions.
+
+\\ \hline
+
+Training Labels &
+Not required for
+unsupervised training. &
+Not required for
+unsupervised training. &
+Not required to
+apply rules.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Detection Focus &
+Observations that
+are easily isolated. &
+Observations that
+differ from local
+neighbours. &
+Previously defined
+unusual patterns.
+
+\\ \hline
+
+Feature Scaling &
+Generally not essential
+for tree partitioning. &
+Important for
+distance calculations. &
+Depends on individual
+rule definitions.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Interpretability &
+Requires supporting
+explanation methods. &
+Supported by local
+density comparisons. &
+Relatively high due
+to explicit conditions.
+
+\\ \hline
+
+Computational
+Considerations &
+Generally suitable
+for large tabular
+datasets. &
+Neighbour searches
+may become expensive
+as data grows. &
+Depends on rule
+complexity and
+historical queries.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Main Limitation &
+May be affected by
+feature representation
+and heterogeneous
+data patterns. &
+Sensitive to feature
+scaling, distance
+metrics, and
+neighbourhood size. &
+Limited to patterns
+represented by
+defined rules.
+
+\\ \hline
+
+Proposed Role &
+Candidate anomaly
+detection model. &
+Complementary
+candidate model. &
+Interpretable baseline
+and supporting
+analytical approach.
+
+\\ \hline
+
+\end{longtable}
+}
+
+\subsection{Anomaly Score Representation and Review Priorities}
+
+Align all raw scores so greater values mean more unusual. Retain raw outputs for evaluation. Display-only min--max reference values are fitted on training/validation, not test; clip out-of-range display values and handle equal bounds separately.
+
+\begin{equation}
+S_N(x)=
+\frac{S(x)-S_{\min}}
+{S_{\max}-S_{\min}}
+\label{eq:normalised_anomaly_score}
+\end{equation}
+
+\begin{equation}
+S_D(x)=100 \times S_N(x)
+\label{eq:display_anomaly_score}
+\end{equation}
+
+The 0--100 display score is not a probability of fraud. Validation determines thresholds for low, medium, high and critical review priorities, considering workload and false alerts.
+
+\subsection{Explainability and Platform Integration}
+
+Persist transaction and model IDs, model version, score, checkpoint, threshold and supporting indicators. Present unusual feature values, eligible historical transactions, ownership/party context, relevant comparisons and triggered rules. Contextual indicators are not necessarily explanations of the model's internal decision. Trace each alert to records and allow authorised staff to review and document findings. Use the same fitted preprocessing during operation. Select a model on validation AP, scenario recall, workload, stability, computational cost and interpretability; an optional hybrid requires separate validation. No final model or measured performance is claimed.
+
+\section{Training Setup}
+\label{sec:training_setup}
+
+\subsection{Experimental Environment}
+
+The Python/scikit-learn experiment uses versioned generated data, preprocessing, model artefacts and documented hardware/software. All approaches use identical eligible observations and comparable feature definitions.
+
+\subsection{Dataset Splitting Strategy}
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{3.5cm}|C{2.2cm}|X|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Dataset}} &
+\textcolor{white}{\textbf{Ratio}} &
+\textcolor{white}{\textbf{Purpose}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Training Dataset &
+70\% &
+Model fitting and estimation of
+preprocessing parameters.
+
+\\ \hline
+
+Validation Dataset &
+15\% &
+Hyperparameter selection, model
+comparison, and threshold determination.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Testing Dataset &
+15\% &
+Independent final experimental evaluation.
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Proposed dataset splitting strategy}
+\label{tab:dataset_split}
+
+\end{table}
+
+Use chronological boundaries $T_1,T_2$ and group observations at identical times without crossing boundaries. Earlier observations train the models, later observations select configurations, and the latest held-out observations evaluate the fixed pipeline.
+
+\begin{gather}
+D_{\mathrm{train}}=\{x_i:t_i<T_1\},\quad
+D_{\mathrm{val}}=\{x_i:T_1\leq t_i<T_2\},\\
+D_{\mathrm{test}}=\{x_i:t_i\geq T_2\}.
+\end{gather}
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\setlength{\tabcolsep}{4pt}
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{3.8cm}|C{2.0cm}|Y|Y|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Dataset}} &
+\textcolor{white}{\textbf{Ratio}} &
+\textcolor{white}{\textbf{10,000 Records}} &
+\textcolor{white}{\textbf{15,000 Records}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Training &
+70\% &
+7,000 &
+10,500
+
+\\ \hline
+
+Validation &
+15\% &
+1,500 &
+2,250
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Testing &
+15\% &
+1,500 &
+2,250
+
+\\ \hline
+
+\textbf{Total} &
+\textbf{100\%} &
+\textbf{10,000} &
+\textbf{15,000}
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Expected distribution of transaction observations}
+\label{tab:expected_split_distribution}
+
+\end{table}
+
+\subsection{Training Data Preparation and Unsupervised Strategy}
+
+Build the $n\times m$ feature matrix and preserve separate synthetic ground-truth labels. Fit preprocessing on training data only. In the primary setting IF and LOF fit unlabelled training observations, which may contain anomalies. A normal-only reference training setting is an optional separate experiment. Validation labels may guide configuration/threshold selection; test labels are used only for final evaluation.
+
+\begin{equation}
+X =
+\begin{bmatrix}
+x_{11} & x_{12} & \cdots & x_{1m}\\
+x_{21} & x_{22} & \cdots & x_{2m}\\
+\vdots & \vdots & \ddots & \vdots\\
+x_{n1} & x_{n2} & \cdots & x_{nm}
+\end{bmatrix}
+\label{eq:training_feature_matrix}
+\end{equation}
+
+\begin{equation}
+y_i =
+\begin{cases}
+0, & \text{normal synthetic observation},\\
+1, & \text{synthetic anomaly observation}.
+\end{cases}
+\label{eq:synthetic_anomaly_label}
+\end{equation}
+
+\subsection{Model Hyperparameters and Rule Configuration}
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\setlength{\tabcolsep}{4pt}
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{3.6cm}|L{3.6cm}|X|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Parameter}} &
+\textcolor{white}{\textbf{Candidate Values}} &
+\textcolor{white}{\textbf{Purpose}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{n\_estimators} &
+100, 200, 300 &
+Number of isolation trees.
+
+\\ \hline
+
+\texttt{max\_samples} &
+128, 256, 512 &
+Number of observations sampled
+for individual trees.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{max\_features} &
+0.5, 0.75, 1.0 &
+Proportion of features available
+to individual trees.
+
+\\ \hline
+
+\texttt{contamination} &
+Auto &
+Initial algorithm-specific
+threshold configuration.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{random\_state} &
+42, 123, 2026 &
+Candidate random seeds for
+reproducibility and stability
+analysis.
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Proposed Isolation Forest hyperparameter configurations}
+\label{tab:if_hyperparameters}
+
+\end{table}
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\setlength{\tabcolsep}{4pt}
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{3.6cm}|L{3.6cm}|X|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Parameter}} &
+\textcolor{white}{\textbf{Candidate Values}} &
+\textcolor{white}{\textbf{Purpose}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{n\_neighbors} &
+10, 20, 35, 50 &
+Number of neighbouring
+observations.
+
+\\ \hline
+
+\texttt{metric} &
+Euclidean, Manhattan &
+Distance calculation between
+analytical observations.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Scaling Strategy &
+Standard, Robust &
+Numerical feature scaling
+approach.
+
+\\ \hline
+
+\texttt{contamination} &
+Auto &
+Initial algorithm-specific
+threshold configuration.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{novelty} &
+True &
+Enables evaluation of previously
+unseen observations.
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Proposed Local Outlier Factor configurations}
+\label{tab:lof_hyperparameters}
+
+\end{table}
+
+Fit IF with reproducible random seeds and restrict subsample and neighbourhood sizes to feasible training counts. Fit LOF with novelty=True and evaluate only unseen observations using its novelty scoring interface. Keep contamination distinct from injected anomaly proportions; determine alert thresholds separately on validation. Configure rule thresholds using training references (such as empirical percentiles) and compare equal-weight rules and candidate weights on validation. Use time-aware folds if additional validation is required; do not use random splits that destroy temporal dependencies.
+
+\subsection{Hyperparameter and Threshold Selection}
+
+Compare candidate configurations on validation, prioritising AP and considering precision, recall, F1, false-positive rates, workload, scenario coverage, efficiency and stability. Choose a fixed threshold $\tau$ after aligning $S(x_i)$ so larger scores indicate unusualness:
+
+\begin{equation}
+\hat{y}_i =
+\begin{cases}
+1, & S(x_i) \geq \tau,\\
+0, & S(x_i) < \tau,
+\end{cases}
+\label{eq:anomaly_threshold}
+\end{equation}
+
+Set priority bands and review-budget thresholds on validation; freeze configurations before the held-out test.
+
+\subsection{Synthetic Anomaly Distribution}
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{3.8cm}|C{3cm}|X|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Scenario}} &
+\textcolor{white}{\textbf{Anomaly Proportion}} &
+\textcolor{white}{\textbf{Purpose}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Scenario A &
+1\% &
+Evaluation under highly imbalanced
+experimental conditions.
+
+\\ \hline
+
+Scenario B &
+3\% &
+Evaluation under an alternative
+low-anomaly distribution.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Scenario C &
+5\% &
+Evaluation under a moderately
+increased anomaly proportion.
+
+\\ \hline
+
+Scenario D &
+10\% &
+Sensitivity analysis under a
+higher synthetic anomaly proportion.
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Candidate synthetic anomaly distribution scenarios}
+\label{tab:anomaly_distribution}
+
+\end{table}
+
+At 10,000--15,000 transactions, proportions of 1\%, 3\%, 5\% and 10\% yield approximately 100--150, 300--450, 500--750 and 1,000--1,500 injected observations before splitting. Actual partition and scenario counts will be reported; these proportions do not estimate land leakage or fraud prevalence. Compare independent seeds and distribution assumptions, and perform feature-family ablation under the same chronological protocol.
+
+\subsection{Reproducibility and Model Versioning}
+
+Record generator/version/configuration, seeds, scenario definitions and counts, chronological boundaries, selected features, fitted preprocessing, model parameters, thresholds, package versions, hardware and results. Save model and preprocessing artefacts with dataset version and training date; avoid overwriting previously deployed model versions. The final evaluation uses the fixed selected configurations and held-out records. No trained results are available at this stage.
+
+\section{Evaluation Metrics}
+\label{sec:evaluation_metrics}
+
+Evaluate detection of known injected synthetic anomalies, not legal fraud. Use average precision (AP) as the primary ranking metric for imbalanced observations \cite{saito2015}; report threshold-dependent performance, ranking at review budgets, scenario recall, stability, workload and computational cost.
+
+\subsection{Confusion Matrix and Threshold-Based Metrics}
+
+TP and TN are correctly flagged anomalous and correctly unflagged normal synthetic observations, respectively; FP is a normal observation flagged and FN an injected anomaly missed. The confusion matrix uses the fixed validation-selected threshold.
+
+\begin{table}[H]
+
+\centering\singlespacing
+\small
+
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabularx}{\textwidth}{
+|L{4cm}|Y|Y|
+}
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Actual Class}} &
+\textcolor{white}{\textbf{Predicted Anomaly}} &
+\textcolor{white}{\textbf{Predicted Normal}}
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Synthetic Anomaly &
+True Positive (TP) &
+False Negative (FN)
+
+\\ \hline
+
+Normal Observation &
+False Positive (FP) &
+True Negative (TN)
+
+\\ \hline
+
+\end{tabularx}
+
+\caption{Confusion matrix for synthetic anomaly detection}
+\label{tab:confusion_matrix}
+
+\end{table}
+
+Accuracy is supplementary because rare anomalies can be obscured by majority-class performance. Precision measures flagged-item relevance, recall recovery of injected anomalies and $F_1$ their harmonic mean. Report FPR, FNR, specificity and balanced accuracy.
+
+\begin{gather}
+Accuracy =
+\frac{TP+TN}
+{TP+TN+FP+FN}
+\label{eq:accuracy}\\
+Precision =
+\frac{TP}{TP+FP}
+\label{eq:precision}\\
+Recall =
+\frac{TP}{TP+FN}
+\label{eq:recall}\\
+F_1 =
+2 \times
+\frac{Precision \times Recall}
+{Precision+Recall}
+\label{eq:f1_score}
+\end{gather}
+
+\begin{gather}
+FPR =
+\frac{FP}{FP+TN}
+\label{eq:false_positive_rate}\\
+FNR =
+\frac{FN}{FN+TP}
+\label{eq:false_negative_rate}\\
+Specificity =
+\frac{TN}{TN+FP}
+\label{eq:specificity}\\
+Balanced\ Accuracy =
+\frac{Recall+Specificity}{2}
+\label{eq:balanced_accuracy}
+\end{gather}
+
+\subsection{Ranking and Scenario-Based Evaluation}
+
+ROC-AUC integrates true-positive rate against false-positive rate $u$ over thresholds; precision-recall curves emphasise performance for rare positives. AP weights precision $P_n$ by successive recall increments $R_n-R_{n-1}$; report the positive fraction as a reference. For a fixed review budget $K$, $y_{(i)}$ is the label of the $i$th observation ranked by descending anomaly score. Report scenario recall for each of the six families and specific injected scenarios; $TP_c,FN_c$ refer to scenario $c$.
+
+\begin{gather}
+ROC\text{-}AUC =
+\int_{0}^{1} TPR(u)\,du
+\label{eq:roc_auc}\\
+AP =
+\sum_{n}
+(R_n-R_{n-1})P_n
+\label{eq:average_precision}
+\end{gather}
+
+\begin{gather}
+Precision@K =
+\frac{
+\sum_{i=1}^{K} y_{(i)}
+}{K}
+\label{eq:precision_at_k}\\
+Recall@K =
+\frac{
+\sum_{i=1}^{K} y_{(i)}
+}{
+\sum_{i=1}^{N} y_{(i)}
+}
+\label{eq:recall_at_k}\\
+Recall_c =
+\frac{TP_c}{TP_c+FN_c}
+\label{eq:scenario_recall}
+\end{gather}
+
+Report scenario supports and counts, handle overlapping scenario membership explicitly, and mark undefined denominators rather than treating unavailable metrics as zero. Compare feature-family ablation using identical partitions and settings, reporting AP and scenario recall.
+
+\subsection{Computational Performance, Stability and Review Workload}
+
+Measure fit time, inference time and memory under documented hardware/software. For $N$ scored observations and total inference time $T_{\mathrm{total}}$, report mean latency and throughput. Across $R$ independent runs with metric $M_r$, report mean and sample standard deviation ($R>1$). Use alternative seeds, anomaly proportions, distribution assumptions and unseen scenario combinations.
+
+\begin{gather}
+T_{\mathrm{avg}} =
+\frac{T_{\mathrm{total}}}{N}
+\label{eq:average_inference_time}\\
+Q =
+\frac{N}{T_{\mathrm{total}}}
+\label{eq:processing_throughput}
+\end{gather}
+
+\begin{gather}
+\bar{M} =
+\frac{1}{R}
+\sum_{r=1}^{R} M_r
+\label{eq:mean_metric}\\
+s_M =
+\sqrt{
+\frac{
+\sum_{r=1}^{R}(M_r-\bar{M})^2
+}{
+R-1
+}
+}
+\label{eq:metric_standard_deviation}
+\end{gather}
+
+Alert rate estimates the fraction of eligible observations sent for review, not measured savings in real staff time. Compare precision/recall at fixed budgets and actual numbers of alerts.
+
+\begin{equation}
+Alert\ Rate =
+\frac{TP+FP}
+{TP+TN+FP+FN}
+\times 100
+\label{eq:alert_rate}
+\end{equation}
+
+Evaluate explanation traceability from each alert to its transaction, historical context, supporting features, rule outputs, model version and threshold. Human assessors can examine clarity and relevance; contextual indicators must not be reported as verified model-specific explanations.
+
+\subsection{Evaluation Summary and Model Comparison}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{3.5cm}|
+L{3.2cm}|
+L{6.8cm}|
+}
+
+\caption{Summary of proposed evaluation metrics}
+\label{tab:evaluation_metrics_summary}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Metric}} &
+\textcolor{white}{\textbf{Category}} &
+\textcolor{white}{\textbf{Evaluation Purpose}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Metric}} &
+\textcolor{white}{\textbf{Category}} &
+\textcolor{white}{\textbf{Evaluation Purpose}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+Accuracy &
+Classification &
+Measures the overall proportion
+of correctly classified
+observations.
+
+\\ \hline
+
+Precision &
+Classification &
+Measures the proportion of
+correct anomaly predictions
+among generated alerts.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Recall &
+Classification &
+Measures the proportion of
+synthetic anomalies that
+are correctly detected.
+
+\\ \hline
+
+F1-Score &
+Classification &
+Provides a combined measurement
+of precision and recall.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+False Positive Rate &
+Error Analysis &
+Measures the proportion of
+normal observations incorrectly
+flagged as anomalous.
+
+\\ \hline
+
+False Negative Rate &
+Error Analysis &
+Measures the proportion of
+synthetic anomalies that
+remain undetected.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Specificity &
+Classification &
+Measures the correct
+identification of normal
+observations.
+
+\\ \hline
+
+Balanced Accuracy &
+Classification &
+Considers positive and
+negative class performance
+equally.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+ROC-AUC &
+Ranking &
+Measures anomaly ranking
+performance across different
+thresholds.
+
+\\ \hline
+
+Average Precision &
+Ranking &
+Summarises precision-recall
+performance under the
+evaluated class distribution.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Precision at K &
+Ranking &
+Measures the proportion of
+synthetic anomalies among
+the highest-ranked observations.
+
+\\ \hline
+
+Recall at K &
+Ranking &
+Measures the proportion of
+synthetic anomalies captured
+within a limited review list.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Scenario Recall &
+Scenario Analysis &
+Measures detection performance
+for individual synthetic
+anomaly scenarios.
+
+\\ \hline
+
+Training Time &
+Computational &
+Measures the time required
+to fit a machine learning
+model.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Inference Time &
+Computational &
+Measures the time required
+to generate analytical
+predictions or anomaly scores.
+
+\\ \hline
+
+Processing Throughput &
+Computational &
+Measures the number of
+observations processed per
+unit of time.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Alert Rate &
+Operational &
+Measures the proportion of
+evaluated observations flagged
+for further review.
+
+\\ \hline
+
+Mean and Standard Deviation &
+Stability &
+Describe the central tendency
+and variability of repeated
+experimental measurements.
+
+\\ \hline
+
+\end{longtable}
+}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{4.2cm}|
+C{3cm}|
+C{3cm}|
+C{3cm}|
+}
+
+\caption{Proposed model evaluation reporting structure}
+\label{tab:model_evaluation_template}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Evaluation Metric}} &
+\textcolor{white}{\textbf{Isolation Forest}} &
+\textcolor{white}{\textbf{Local Outlier Factor}} &
+\textcolor{white}{\textbf{Rule-Based Detection}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Evaluation Metric}} &
+\textcolor{white}{\textbf{Isolation Forest}} &
+\textcolor{white}{\textbf{Local Outlier Factor}} &
+\textcolor{white}{\textbf{Rule-Based Detection}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+Accuracy & -- & -- & --
+\\ \hline
+
+Precision & -- & -- & --
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Recall & -- & -- & --
+\\ \hline
+
+F1-Score & -- & -- & --
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+False Positive Rate & -- & -- & --
+\\ \hline
+
+Balanced Accuracy & -- & -- & --
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+ROC-AUC & -- & -- & --
+\\ \hline
+
+Average Precision & -- & -- & --
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Precision at K & -- & -- & --
+\\ \hline
+
+Recall at K & -- & -- & --
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Training Time & -- & -- & N/A
+\\ \hline
+
+Inference Time & -- & -- & --
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Alert Rate & -- & -- & --
+\\ \hline
+
+\end{longtable}
+}
+
+Use validation for model/threshold selection and report fixed configurations on the held-out test set. Report comparable scores and uncertainty across runs, not direct superiority over studies with different tasks or datasets. Synthetic results cannot establish real-world fraud/leakage detection, representativeness, operational workload savings or legal validity. Independent authorised real-data validation and qualified review remain necessary.
+
+\section{Tools and Technologies}
+\label{sec:tools_and_technologies}
+
+The proposed stack supports relational integrity, reproducibility, interactive monitoring and secure authorised access. Python and scikit-learn supply the selected unsupervised estimators and preprocessing \cite{sklearnoutlier}; data generation and validation use relational constraints and versioned configurations. Joblib preserves fitted artefacts, and server-side API validation, role permissions, secure password hashing, HTTPS and audit records protect sensitive records. Technology choices and deployment targets are proposed, subject to implementation verification.
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{4.5cm}|
+L{3.3cm}|
+L{5.7cm}|
+}
+
+\caption{Proposed Scikit-learn components}
+\label{tab:sklearn_components}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Component}} &
+\textcolor{white}{\textbf{Module}} &
+\textcolor{white}{\textbf{Proposed Purpose}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Component}} &
+\textcolor{white}{\textbf{Module}} &
+\textcolor{white}{\textbf{Proposed Purpose}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{IsolationForest} &
+Ensemble &
+Isolation-based anomaly
+detection.
+
+\\ \hline
+
+\texttt{LocalOutlierFactor} &
+Neighbors &
+Local density-based anomaly
+and novelty detection.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{OneHotEncoder} &
+Preprocessing &
+Conversion of selected
+categorical attributes into
+numerical representations.
+
+\\ \hline
+
+\texttt{StandardScaler} &
+Preprocessing &
+Standardisation of selected
+numerical features.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{RobustScaler} &
+Preprocessing &
+Scaling numerical features
+using robust statistical
+measurements.
+
+\\ \hline
+
+\texttt{SimpleImputer} &
+Impute &
+Handling applicable missing
+numerical or categorical
+values.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{ColumnTransformer} &
+Compose &
+Applying appropriate
+transformations to different
+feature categories.
+
+\\ \hline
+
+\texttt{Pipeline} &
+Pipeline &
+Combining preprocessing
+and model operations.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+\texttt{TimeSeriesSplit} &
+Model Selection &
+Supporting additional
+time-aware validation
+where appropriate.
+
+\\ \hline
+
+Evaluation Functions &
+Metrics &
+Calculating classification
+and anomaly ranking
+performance metrics.
+
+\\ \hline
+
+\end{longtable}
+}
+
+{\small\singlespacing\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{
+|L{3.5cm}|
+L{4.2cm}|
+L{5.8cm}|
+}
+
+\caption{Proposed ARDI technology stack}
+\label{tab:technology_stack}
+\\
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Category}} &
+\textcolor{white}{\textbf{Technology}} &
+\textcolor{white}{\textbf{Proposed Purpose}}
+
+\\ \hline
+
+\endfirsthead
+
+\hline
+
+\rowcolor{ArdiGreen}
+
+\textcolor{white}{\textbf{Category}} &
+\textcolor{white}{\textbf{Technology}} &
+\textcolor{white}{\textbf{Proposed Purpose}}
+
+\\ \hline
+
+\endhead
+
+\rowcolor{ArdiVeryLightGreen}
+
+AI Programming &
+Python &
+Development of analytical
+and machine learning
+components.
+
+\\ \hline
+
+Data Processing &
+Pandas, NumPy &
+Data preparation, statistical
+analysis, and feature
+engineering.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Synthetic Data &
+Python, Faker, Custom Generator &
+Generation of interconnected
+fictional land records.
+
+\\ \hline
+
+Numerical Precision &
+Fractions, Decimal &
+Ownership share and
+financial calculations.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Machine Learning &
+Scikit-learn &
+Training and evaluation
+of anomaly detection
+models.
+
+\\ \hline
+
+Model Persistence &
+Joblib &
+Storage of trained models
+and preprocessing components.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Database &
+PostgreSQL &
+Candidate relational
+database management system.
+
+\\ \hline
+
+Spatial Database &
+PostGIS &
+Optional spatial data
+management and analysis.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Backend &
+FastAPI or Django &
+Candidate backend application
+frameworks.
+
+\\ \hline
+
+Frontend &
+React, JavaScript or TypeScript &
+Candidate interactive web
+application technologies.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Interface Styling &
+HTML, CSS &
+Interface structure and
+visual presentation.
+
+\\ \hline
+
+Experimental Visualisation &
+Matplotlib, Seaborn &
+Exploratory analysis and
+experimental result
+visualisation.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Dashboard Visualisation &
+Chart.js or Plotly &
+Candidate interactive
+charting technologies.
+
+\\ \hline
+
+Geographical Visualisation &
+Leaflet, OpenStreetMap &
+Candidate interactive
+mapping technologies.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Application Communication &
+RESTful APIs, JSON &
+Communication and structured
+data exchange between
+application components.
+
+\\ \hline
+
+Security &
+RBAC, HTTPS, Secure Password
+Hashing &
+Protection of system access
+and application information.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Development Environment &
+Visual Studio Code &
+Application and analytical
+component development.
+
+\\ \hline
+
+Experimental Environment &
+Jupyter Notebook &
+Exploratory analysis and
+machine learning experiments.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Version Control &
+Git, GitHub &
+Source code management
+and team collaboration.
+
+\\ \hline
+
+API Testing &
+Postman &
+Application endpoint testing.
+
+\\ \hline
+
+\rowcolor{ArdiVeryLightGreen}
+
+Software Testing &
+Pytest &
+Testing selected application
+and analytical components.
+
+\\ \hline
+
+Documentation &
+LaTeX, Overleaf &
+Academic report preparation.
+
+\\ \hline
+
+\end{longtable}
+}
+
+\clearpage
+\section{System Interface Design}
+\label{sec:system_interface_design}
+The fifteen interface mock-ups show the proposed navigation, monitoring, alerts, review, reporting and administration. Illustrative browser records, scores and statuses are not the experimental dataset or measured results. No trained model, real registry connection or server-side authentication is demonstrated. Flagged cases and review priorities do not establish fraud or land leakage.
+
+\subsection{Access and monitoring}
+
+Login illustrates an authorised-access workflow using demonstration credentials; the dashboard summarises illustrative transaction activity and indicators.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{login.png}
+\captionof{figure}{ARDI login interface}
+\label{fig:ardi_login}
+\end{minipage}\par\medskip
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.28\textheight,keepaspectratio]{dashboard.png}
+\captionof{figure}{ARDI main dashboard}
+\label{fig:ardi_dashboard}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\subsection{Land and transaction records}
+
+Transactions and land parcels support authorised search, filtering and review of related records.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{transactions.png}
+\captionof{figure}{Land transactions interface}
+\label{fig:ardi_transactions}
+\end{minipage}\par\medskip
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{land_parcels.png}
+\captionof{figure}{Land parcels interface}
+\label{fig:ardi_land_parcels}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\noindent\textbf{Transaction review details.}
+The detail panel in Figure~\ref{fig:ardi_transaction_details} illustrates a linked alert score and review priority together with the six anomaly dimensions. The dimension associations are explanatory cues derived from the illustrative review note, not outputs of a trained model. Final assessment remains with authorised human reviewers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.58\textheight,keepaspectratio]{transaction_details.png}
+\caption{Transaction detail interface showing an illustrative alert score, review priority and six anomaly dimensions}
+\label{fig:ardi_transaction_details}
+\end{figure}
+
+\clearpage
+
+\subsection{Ownership and flagged cases}
+
+Owners presents ownership relationships; Flagged Cases organises review items, not findings of wrongdoing.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{owners.png}
+\captionof{figure}{Property owners interface}
+\label{fig:ardi_owners}
+\end{minipage}\par\medskip
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{leakage_cases.png}
+\captionof{figure}{Flagged cases interface}
+\label{fig:ardi_leakage_cases}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\subsection{Investigation and alerts}
+
+Investigation records human review observations and workflow status; AI Alerts presents scores, supporting indicators and priorities.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{investigation.png}
+\captionof{figure}{Investigation interface}
+\label{fig:ardi_investigation}
+\end{minipage}\par\medskip
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{ai_alerts.png}
+\captionof{figure}{Artificial Intelligence alerts interface}
+\label{fig:ardi_ai_alerts}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\subsection{Model monitoring and reports}
+
+AI Models presents the three proposed approaches and the planned evaluation; no measured performance is displayed. Statistical Reports illustrates filtering and export.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{ai_models.png}
+\captionof{figure}{Artificial Intelligence models interface}
+\label{fig:ardi_ai_models}
+\end{minipage}\par\medskip
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{statistical_reports.png}
+\captionof{figure}{Statistical reports interface}
+\label{fig:ardi_statistical_reports}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\subsection{Custom analytics and user management}
+
+Custom Dashboard allows selected views; Users Management administers accounts and permissions.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{custom_dashboard.png}
+\captionof{figure}{Custom dashboard interface}
+\label{fig:ardi_custom_dashboard}
+\end{minipage}\par\medskip
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{users_management.png}
+\captionof{figure}{Users management interface}
+\label{fig:ardi_users_management}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\subsection{Data sources and audit}
+
+Data Sources illustrates prospective source connections; Audit Logs demonstrates review of browser-session events, not a production audit trail.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{data_sources.png}
+\captionof{figure}{Data sources interface}
+\label{fig:ardi_data_sources}
+\end{minipage}\par\medskip
+\begin{minipage}{0.98\textwidth}\centering
+\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{audit_logs.png}
+\captionof{figure}{Audit logs interface}
+\label{fig:ardi_audit_logs}
+\end{minipage}
+\end{figure}
+
+\clearpage
+
+\subsection{Settings}
+
+Settings illustrates prospective operational, notification and security configuration; enforcement requires a backend.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth,height=0.68\textheight,keepaspectratio]{settings.png}
+    \caption{System settings interface}
+    \label{fig:ardi_settings}
+\end{figure}
+
+\clearpage
+
+\renewcommand{\bibname}{References}
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+{\singlespacing
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{nazzal2016} M. I. Nazzal, \textit{\textarabic{تسريب الأراضي والعقارات في الضفة الغربية}} [Land and property leakage in the West Bank], 2016. \url{https://www.cwrc.ps/file/attachs/1297.pdf}.
+\bibitem{chandola2009} V. Chandola, A. Banerjee, and V. Kumar, ``Anomaly detection: A survey,'' \textit{ACM Computing Surveys}, vol. 41, no. 3, art. 15, 2009. \url{https://doi.org/10.1145/1541880.1541882}.
+\bibitem{liu2008} F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation Forest,'' in \textit{2008 IEEE International Conference on Data Mining}, 2008, pp. 413--422. \url{https://doi.org/10.1109/ICDM.2008.17}.
+\bibitem{breunig2000} M. M. Breunig, H.-P. Kriegel, R. T. Ng, and J. Sander, ``LOF: Identifying density-based local outliers,'' in \textit{Proceedings of the ACM SIGMOD International Conference on Management of Data}, 2000, pp. 93--104. \url{https://doi.org/10.1145/335191.335388}.
+\bibitem{sklearnoutlier} Scikit-learn developers, ``Novelty and Outlier Detection,'' official documentation. \url{https://scikit-learn.org/stable/modules/outlier_detection.html}.
+\bibitem{xu2019} L. Xu, M. Skoularidou, A. Cuesta-Infante, and K. Veeramachaneni, ``Modeling tabular data using conditional GAN,'' in \textit{Advances in Neural Information Processing Systems}, vol. 32, 2019. \url{https://arxiv.org/abs/1907.00503}.
+\bibitem{mukarker2025} E. Mukarker, ``Examining the role of artificial intelligence in auditing and fraud detection: The moderating effect of machine learning within accounting information systems,'' \textit{EDPACS}, 2025. \url{https://doi.org/10.1080/07366981.2025.2582897}.
+\bibitem{omar2025} A.-R. Omar, A. Baradia, M. Ayyash, and M. Ramadan, ``AI-driven smart construction: Digitalization of design, management, and monitoring of residential construction projects in Palestine,'' Engineering for Palestine Conference, 2025. \url{https://scholar.ppu.edu/handle/123456789/9385}.
+\bibitem{palmas2025} A. Z. Masri, F. Dabeek, and Y. Aslan, \textit{Palmas RealEstate}, graduation project, An-Najah National University, 2025. \url{https://hdl.handle.net/20.500.11888/20114}.
+\bibitem{aqarkey2025} S. Herzallah, H. Shakaa, and R. Kharraz, \textit{AqarKey}, graduation project, An-Najah National University, 2025. \url{https://hdl.handle.net/20.500.11888/20116}.
+\bibitem{jawabra2025} M. F. A. Jawabra, \textit{\textarabic{واقع سجلات المالية بضريبة الأملاك وعلاقتها بأعمال تسوية الأراضي والمياه في فلسطين، دراسة تحليلية}} [Property tax records and land and water settlement in Palestine: An analytical study], master's thesis, Al-Quds University, 2025. \url{https://dspace.alquds.edu/items/809013ea-76de-49b4-9b3a-e9e55b0f36a2/full}.
+\bibitem{bawab2026} I. S. M. Bawab, \textit{Challenges of Land Settlement in Palestine}, master's thesis, Arab American University, 2026. \url{https://repository.aaup.edu/jspui/handle/123456789/4005}.
+\bibitem{elhallaq2020} M. A. El-Hallaq and M. I. El-Sheikh Eid, ``Evaluation of the current land registration system in the Gaza Strip,'' \textit{European Journal of Engineering and Technology Research}, vol. 5, no. 3, pp. 252--258, 2020. \url{https://doi.org/10.24018/ejeng.2020.5.3.1800}.
+\bibitem{le2025egcn} D. Le, S. Rajasegarar, W. Luo, T. T. Nguyen, N. Vo, Q. Nguyen, and M. Angelova, ``EGCN: Entropy-based graph convolutional network for anomalous pattern detection and forecasting in real estate markets,'' \textit{PLOS ONE}, vol. 20, no. 10, e0334141, 2025. \url{https://doi.org/10.1371/journal.pone.0334141}.
+\bibitem{razia2026} B. S. Razia, N. I. Jadallah, Q. Zureigat, R. Khamis, and B. S. Awwad, ``Voluntary disclosure, banking stability, and AI-augmented forensic accounting: An exploratory econometric and machine-learning study of Palestinian banks,'' \textit{Frontiers in Big Data}, 2026. \url{https://doi.org/10.3389/fdata.2026.1914133}.
+\bibitem{vanini2023payment} P. Vanini, S. Rossi, E. Zvizdic, and T. Domenig, ``Online payment fraud: From anomaly detection to risk management,'' \textit{Financial Innovation}, vol. 9, art. 66, 2023. \url{https://doi.org/10.1186/s40854-023-00470-w}.
+\bibitem{desai2025payment} A. Desai, A. Kosse, and J. Sharples, ``Finding a needle in a haystack: A machine learning framework for anomaly detection in payment systems,'' \textit{The Journal of Finance and Data Science}, vol. 11, art. 100163, 2025. \url{https://doi.org/10.1016/j.jfds.2025.100163}.
+\bibitem{saito2015} T. Saito and M. Rehmsmeier, ``The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets,'' \textit{PLOS ONE}, vol. 10, no. 3, e0118432, 2015. \url{https://doi.org/10.1371/journal.pone.0118432}.
+\bibitem{pla2021annual} Palestinian Land Authority, \textit{Annual Report 2021}, Table 2, pp. 8--9. \url{https://www.pla.pna.ps/ar/File/4a4cy19020Y4a4c/Annual-Report-2021}.
+\bibitem{qushanstatistics} Qushan, ``Land statistics,'' online platform, accessed December 2026. \url{https://qushan.ps/statistics}.
+\end{thebibliography}
+}
+
+\end{document}
